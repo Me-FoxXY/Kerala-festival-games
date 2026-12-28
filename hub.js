@@ -170,7 +170,7 @@ const t = (en, ml) => (lang ? ml : en);
 const source = (title, url) =>
   `<a class="source" rel="noopener noreferrer" target="_blank" href="${url}">${title} ${icon("out", 15)}</a>`;
 const art = (g) => `<div class="art ${g.art}" aria-hidden="true"></div>`;
-const dialog = $("dialog");
+const dialog = $("dialog[aria-labelledby=title]");
 function show(title, body, picture = "") {
   $("article").innerHTML =
     picture +
@@ -216,6 +216,10 @@ function renderCards() {
 }
 function render() {
   const g = games[featured];
+  $("#replay").innerHTML =
+    '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>' +
+    t("Replay intro", "ആമുഖം വീണ്ടും കാണാം");
+  $("#skip").innerHTML = t("Skip intro", "ഒഴിവാക്കുക") + icon("arrow", 16);
   document.documentElement.lang = t("en", "ml");
   document.title = t("Kalikkalam · Kerala festival games", "കളിക്കളം · കേരളത്തിലെ ഉത്സവക്കളികൾ");
   $(".brand").lastChild.textContent = t("Kalikkalam", "കളിക്കളം");

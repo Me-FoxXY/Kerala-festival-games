@@ -711,3 +711,107 @@ h3:lang(ml) {
     gap: 6px;
   }
 }
+
+/* The opening is a native modal so the hub stays out of the tab order. */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+}
+#replay[hidden] {
+  display: none;
+}
+.footer-links button {
+  min-height: 44px;
+}
+#opening {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: hidden;
+  --unit: min(62vw, 52vh);
+}
+#opening::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+#opening canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.signature {
+  outline: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #ffefbd;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  font-size: var(--unit);
+}
+.wordmark {
+  font: 650 0.173em/1.16 var(--display);
+  letter-spacing: -0.058em;
+  padding-right: 0.055em;
+  color: #fff1cd;
+  background: linear-gradient(#fff8e4 24%, #ffedbc 58%, #e8ae50);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.045em 0.08em #00181199);
+}
+.translation {
+  font:
+    600 0.064em/1.65 Malayalam,
+    sans-serif;
+  color: #ffd481;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.72em;
+  margin-top: 0.46em;
+}
+.translation::before,
+.translation::after {
+  content: "";
+  height: 1px;
+  width: 1.6em;
+  background: linear-gradient(90deg, transparent, #e2ae4a);
+}
+.translation::after {
+  transform: rotate(180deg);
+}
+#skip {
+  position: absolute;
+  top: max(env(safe-area-inset-top), clamp(16px, 3.6vh, 36px));
+  right: max(env(safe-area-inset-right), clamp(16px, 3vw, 52px));
+  min-height: 44px;
+  border: 1px solid #ffebba70;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff1c9;
+  background: #052d26b8;
+  border-radius: 28px;
+  padding: 0 18px;
+}
+#skip:hover {
+  background: #164336;
+}
+#skip:focus-visible {
+  outline-color: var(--gold);
+}
+@media (forced-colors: active) {
+  .wordmark {
+    -webkit-text-fill-color: currentColor;
+  }
+}
