@@ -759,37 +759,94 @@ h3:lang(ml) {
   opacity: 0;
   font-size: var(--unit);
 }
-.wordmark {
-  font: 650 0.173em/1.16 var(--display);
-  letter-spacing: -0.058em;
-  padding-right: 0.055em;
-  color: #fff1cd;
-  background: linear-gradient(#fff8e4 24%, #ffedbc 58%, #e8ae50);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0.045em 0.08em #00181199);
+
+@font-face {
+  font-family: Festival;
+  src: url(assets/berkshire-swash.woff2);
+  font-weight: 400;
+  font-display: swap;
 }
+@font-face {
+  font-family: Chettan;
+  src: url(assets/baloo-chettan-2.woff2);
+  font-weight: 400 800;
+  font-display: swap;
+}
+.intro-crest,
 .translation {
-  font:
-    600 0.064em/1.65 Malayalam,
-    sans-serif;
-  color: #ffd481;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.72em;
-  margin-top: 0.46em;
+  gap: 0.04em;
 }
-.translation::before,
-.translation::after {
+.intro-crest img {
+  width: 0.15em;
+  height: 0.15em;
+  filter: drop-shadow(0 2px 1px #13090566);
+}
+.intro-crest:before,
+.intro-crest:after,
+.translation:before,
+.translation:after {
   content: "";
+  width: 0.145em;
   height: 1px;
-  width: 1.6em;
-  background: linear-gradient(90deg, transparent, #e2ae4a);
+  background: linear-gradient(90deg, transparent, #ffd27e);
 }
-.translation::after {
+.intro-crest:after,
+.translation:after {
   transform: rotate(180deg);
+}
+.wordmark {
+  font:
+    400 0.344em/1.18 Festival,
+    Fraunces,
+    serif;
+  letter-spacing: -0.035em;
+  color: #fff1cd;
+  padding: 0.03em 0.49em 0.09em;
+  background: linear-gradient(
+    #66300d 0%,
+    #ffc753 3%,
+    #fbe5a3 6%,
+    #6a1510 7%,
+    #aa2815 34%,
+    #861c11 60%,
+    #55130d 92%,
+    #ffdf85 93%,
+    #ed9626 97%,
+    #572510
+  );
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+  margin: 0.06em 0;
+  transform: rotate(-3deg);
+}
+.wordmark span {
+  display: block;
+  background:
+    linear-gradient(
+      112deg,
+      transparent calc(var(--shine) - 20%),
+      #fffceb var(--shine),
+      transparent calc(var(--shine) + 20%)
+    ),
+    linear-gradient(#fff9e1 20%, #ffe8a1 68%, #ffb931 91%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0.012em 0.028em #60200c) drop-shadow(0.004em 0.012em 0.004em #48100b);
+}
+.translation {
+  font:
+    700 0.109em/1.5 Chettan,
+    Malayalam,
+    sans-serif;
+  color: #ffd481;
+  gap: 0.42em;
+}
+.translation:before,
+.translation:after {
+  width: 1em;
 }
 #skip {
   position: absolute;
@@ -811,7 +868,7 @@ h3:lang(ml) {
   outline-color: var(--gold);
 }
 @media (forced-colors: active) {
-  .wordmark {
+  .wordmark span {
     -webkit-text-fill-color: currentColor;
   }
 }
