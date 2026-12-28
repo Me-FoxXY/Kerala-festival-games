@@ -23,21 +23,15 @@ const onam = kt + "onam/onam-games/";
 const games = [
   {
     art: "boat",
+    live: true,
+    page: "vallam.html",
     name: ["Vallam Kali", "വള്ളംകളി"],
     type: ["Snake boat race", "തുഴച്ചിൽ മത്സരം"],
     mode: "both",
-    duration: ["60 sec", "60 സെ."],
+    duration: ["1v1 – 3v3", "1v1 – 3v3"],
     pitch: [
       "Find the rhythm of the oars and race your crew across the backwaters.",
       "താളത്തിൽ തുഴയൂ. കായൽപ്പരപ്പിൽ നിങ്ങളുടെ ചുണ്ടൻ വള്ളത്തെ മുന്നിലെത്തിക്കൂ.",
-    ],
-    how: [
-      "Tap left and right in turn, or use A and D. Follow the expanding ring to keep your crew together. Cover as much distance as you can in a minute.",
-      "ഇടതും വലതും മാറിമാറി തൊടുക. വളരുന്ന വട്ടം നോക്കി താളം പിടിക്കുക. ഒരു മിനിറ്റിൽ പരമാവധി ദൂരം തുഴയുക.",
-    ],
-    note: [
-      "In Kerala’s snake boat races, crews row together to the beat of vanchipattu. The two buttons are our way of giving one player the feel of a whole crew.",
-      "വഞ്ചിപ്പാട്ടിന്റെ താളത്തിൽ ഒരുമിച്ചാണ് തുഴച്ചിൽക്കാർ നീങ്ങുന്നത്. ആ കൂട്ടായ്മയുടെ അനുഭവത്തിനാണ് കളിയിൽ രണ്ട് ബട്ടണുകൾ.",
     ],
     source: kt + "kerala-article/2020/vallamkali-resplendent-water-regattas-of-kerala/1017",
   },
@@ -306,6 +300,6 @@ $("#guide").onclick = $("#research").onclick = () =>
 $("#about").onclick = () =>
   show(
     t("About Kalikkalam", "കളിക്കളം"),
-    `<p>${t("A playground for Kerala’s festival games. We’re starting with Onam, from the race on the backwaters to a courtyard full of flowers.", "കേരളത്തിലെ ഉത്സവക്കളികൾക്ക് ഒരിടം. കായലിലെ വള്ളംകളി മുതൽ മുറ്റത്തെ പൂക്കളം വരെ, ഓണത്തിലാണ് തുടക്കം.")}</p><p>${t("Play Uriyadi here or explore three upcoming games. Virtual Pookalam is live on its own site and uses its own room codes.", "ഉറിയടി ഇവിടെ കളിക്കാം. മറ്റു മൂന്ന് കളികളുടെ രൂപരേഖയും കാണാം. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
+    `<p>${t("A playground for Kerala’s festival games. We’re starting with Onam, from the race on the backwaters to a courtyard full of flowers.", "കേരളത്തിലെ ഉത്സവക്കളികൾക്ക് ഒരിടം. കായലിലെ വള്ളംകളി മുതൽ മുറ്റത്തെ പൂക്കളം വരെ, ഓണത്തിലാണ് തുടക്കം.")}</p><p>${t("Play Vallam Kali and Uriyadi here or explore two upcoming games. Virtual Pookalam is live on its own site and uses its own room codes.", "വള്ളംകളിയും ഉറിയടിയും ഇവിടെ കളിക്കാം. മറ്റു രണ്ട് കളികളുടെ രൂപരേഖയും കാണാം. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
   );
 render();
