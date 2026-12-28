@@ -5,8 +5,8 @@ function backwaters(canvas, photo, reduced) {
     sin = Math.sin,
     cos = Math.cos;
   const palette = [
-    ["#ff4b29", "#b31810", "#650d09"],
-    ["#2cbaff", "#1656ac", "#092b67"],
+    ["#d2603b", "#98351f", "#650d09"],
+    ["#5cacc5", "#346287", "#092b67"],
   ];
   const gold = "#ffd676",
     sun = "#fff4bc",
@@ -243,6 +243,7 @@ function backwaters(canvas, photo, reduced) {
     const bg = surface(w, h, d);
     const width = Math.max(w, h * 1.36);
     shore = Math.round(h * 0.345);
+    bg.filter = "saturate(.73) contrast(.89)";
     bg.drawImage(photo, (w - width) * 0.354, 0, width, h);
     scene = bg.canvas;
   }

@@ -18,7 +18,7 @@ const server = createServer(async (req, res) => {
   try {
     const path = req.url.split("?")[0].slice(1) || "index.html";
     if (
-      !/^(?:(?:index|uriyadi|vallam)\.html|(?:style|uriyadi|vallam)\.css|(?:intro|hub|uriyadi(?:-art)?|vallam(?:-art)?|rowing)\.js|assets\/[\w-]+\.(?:webp|svg|woff2|txt))$/.test(
+      !/^(?:(?:index|uriyadi|vallam)\.html|(?:style|game|uriyadi|vallam)\.css|(?:intro|hub|uriyadi(?:-art)?|vallam(?:-art)?|rowing)\.js|assets\/[\w-]+\.(?:webp|svg|woff2|txt))$/.test(
         path,
       )
     )

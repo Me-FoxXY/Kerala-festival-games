@@ -223,16 +223,15 @@ function render() {
   $("#skip").innerHTML = t("Skip intro", "ഒഴിവാക്കുക") + icon("arrow", 16);
   document.documentElement.lang = t("en", "ml");
   document.title = t("Kalikkalam · Kerala festival games", "കളിക്കളം · കേരളത്തിലെ ഉത്സവക്കളികൾ");
-  $(".brand").lastChild.textContent = t("Kalikkalam", "കളിക്കളം");
-  $("#home").textContent = t("Games", "കളികൾ");
+  $("#subtitle").textContent = t("Festival games from Kerala", "കേരളത്തിന്റെ ഉത്സവക്കളികൾ");
+  $("#footer-about").textContent = t("About", "പരിചയം");
+  $("#home").textContent = t("All games", "എല്ലാ കളികളും");
   $("#guide").textContent = t("Festival guide", "ഉത്സവങ്ങൾ");
   $("#about").textContent = t("About", "പരിചയം");
   $("#language").innerHTML = icon("globe", 17) + t("മലയാളം", "English");
   $("#language").lang = t("ml", "en");
   $("#collection").textContent = t("More games", "മറ്റു കളികൾ");
-  $("#season").innerHTML = '<img src="assets/mark.svg" alt="">' + t("Onam spotlight", "ഓണക്കളികൾ");
-  $(".hero").classList.toggle("alt", featured !== 0);
-  $("#scene").innerHTML = featured ? art(g) : "";
+  $("#season").textContent = g.type[lang];
   $("#featured").textContent = g.name[lang];
   $("#pitch").textContent = g.pitch[lang];
   $("#feature").outerHTML = g.live
@@ -242,7 +241,7 @@ function render() {
   $("#feature").innerHTML =
     (g.live ? t("Play now", "കളിക്കൂ") : t("Preview game", "കൂടുതൽ കാണാം")) +
     icon(g.live && !g.page ? "out" : "arrow");
-  $("#duration").innerHTML = icon("time", 17) + g.duration[lang];
+  $("#duration").innerHTML = g.duration[lang];
   $("#counter").textContent = "0" + (featured + 1) + " / 05";
   $("#prev").innerHTML = icon("back");
   $("#next").innerHTML = icon("arrow");
@@ -256,6 +255,7 @@ function render() {
     "കേരളത്തിലെ ഉത്സവക്കളികൾ · Me-FoxXY",
   );
   renderCards();
+  window.dispatchEvent(new Event("spotlight"));
 }
 $("#cards").onclick = (e) => {
   const b = e.target.closest("button");
@@ -297,7 +297,7 @@ $("#guide").onclick = $("#research").onclick = () =>
         )
         .join(""),
   );
-$("#about").onclick = () =>
+$("#footer-about").onclick = $("#about").onclick = () =>
   show(
     t("About Kalikkalam", "കളിക്കളം"),
     `<p>${t("A playground for Kerala’s festival games. We’re starting with Onam, from the race on the backwaters to a courtyard full of flowers.", "കേരളത്തിലെ ഉത്സവക്കളികൾക്ക് ഒരിടം. കായലിലെ വള്ളംകളി മുതൽ മുറ്റത്തെ പൂക്കളം വരെ, ഓണത്തിലാണ് തുടക്കം.")}</p><p>${t("Play Vallam Kali and Uriyadi here or explore two upcoming games. Virtual Pookalam is live on its own site and uses its own room codes.", "വള്ളംകളിയും ഉറിയടിയും ഇവിടെ കളിക്കാം. മറ്റു രണ്ട് കളികളുടെ രൂപരേഖയും കാണാം. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
