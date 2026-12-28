@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54">
+<defs><path id="p" d="M27 22Q14 9 27 0Q40 9 27 22" fill="#ef6028"/></defs>
+<g><use href="#p"/><use href="#p" transform="rotate(45 27 27)"/><use href="#p" transform="rotate(90 27 27)"/><use href="#p" transform="rotate(135 27 27)"/><use href="#p" transform="rotate(180 27 27)"/><use href="#p" transform="rotate(225 27 27)"/><use href="#p" transform="rotate(270 27 27)"/><use href="#p" transform="rotate(315 27 27)"/></g><circle cx="27" cy="27" r="10" fill="#ffcb3d"/><circle cx="27" cy="27" r="5" fill="#103c2d"/></svg>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kalikkalam · Kerala festival games</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="hub.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#games"
+          ><img alt="" src="assets/mark.svg" width="46" height="46" />Kalikkalam</a
+        >
+        <nav><a href="#games" id="home"></a><button id="guide"></button><button id="about"></button></nav>
+        <button id="language"></button>
+      </div>
+    </header>
+    <main id="games" class="wrap">
+      <section class="hero" aria-labelledby="featured">
+        <div id="scene"></div>
+        <div class="hero-copy">
+          <div class="eyebrow" id="season"></div>
+          <h1 id="featured">Vallam Kali</h1>
+          <p id="pitch"></p>
+          <div class="actions"><button class="launch" id="feature"></button><span id="duration"></span></div>
+        </div>
+        <div id="pager">
+          <span id="counter" aria-live="polite"></span><button id="prev"></button><button id="next"></button>
+        </div>
+      </section>
+      <section aria-labelledby="collection">
+        <div class="heading">
+          <h2 id="collection"></h2>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div id="cards"></div>
+      </section>
+    </main>
+    <footer class="wrap"><span id="credit"></span><button id="research"></button></footer>
+    <dialog aria-labelledby="title">
+      <button id="close"></button>
+      <article></article>
+    </dialog>
+  </body>
+</html>
