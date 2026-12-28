@@ -12,6 +12,11 @@ const icons = {
 };
 const icon = (key, size = 19) =>
   `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`;
+function destination(g) {
+  return g.page
+    ? 'href="' + g.page + '"'
+    : 'href="' + liveURL + '" rel="noopener noreferrer" target="_blank"';
+}
 const liveURL = "https://virtual-pookalam-gray.vercel.app/";
 const kt = "https://www.keralatourism.org/";
 const onam = kt + "onam/onam-games/";
@@ -38,6 +43,8 @@ const games = [
   },
   {
     art: "pot",
+    live: true,
+    page: "uriyadi.html",
     name: ["Uriyadi", "ഉറിയടി"],
     type: ["Pot smashing", "കലം പൊട്ടിക്കൽ"],
     mode: "solo",
@@ -206,11 +213,11 @@ function renderCards() {
           : g.mode === "friends"
             ? t("Co-op", "ഒരുമിച്ച്")
             : t("Solo & friends", "ഒറ്റയ്ക്കും ഒരുമിച്ചും");
-      const tag = g.live ? 'a href="' + liveURL + '" rel="noopener noreferrer" target="_blank"' : "button";
-      return `<${tag} class="card" data-index="${i}" aria-label="${label} · ${g.name[lang]}${g.live ? t(" (opens new tab)", " (പുതിയ ടാബിൽ)") : ""}">
+      const tag = g.live ? "a " + destination(g) : "button";
+      return `<${tag} class="card" data-index="${i}" aria-label="${label} · ${g.name[lang]}${g.live && !g.page ? t(" (opens new tab)", " (പുതിയ ടാബിൽ)") : ""}">
  <div class="art ${g.art}"><span class="tag ${g.live ? "live" : ""}">${label}</span></div>
  <div class="card-bottom"><div><h3>${g.name[lang]}</h3><div class="meta">${icon(g.mode === "solo" ? "solo" : "group", 16)}${mode} <span>·</span> ${g.type[lang]}</div></div>
- <span class="round">${icon(g.live ? "out" : "arrow")}</span></div></${g.live ? "a" : "button"}>`;
+ <span class="round">${icon(g.live && !g.page ? "out" : "arrow")}</span></div></${g.live ? "a" : "button"}>`;
     })
     .join("");
 }
@@ -235,11 +242,12 @@ function render() {
   $("#featured").textContent = g.name[lang];
   $("#pitch").textContent = g.pitch[lang];
   $("#feature").outerHTML = g.live
-    ? `<a id="feature" class="launch" href="${liveURL}" target="_blank" rel="noopener noreferrer"></a>`
+    ? `<a id="feature" class="launch" ${destination(g)}></a>`
     : '<button class="launch" id="feature"></button>';
   if (!g.live) $("#feature").onclick = () => preview(g);
   $("#feature").innerHTML =
-    (g.live ? t("Play now", "കളിക്കൂ") : t("Preview game", "കൂടുതൽ കാണാം")) + icon(g.live ? "out" : "arrow");
+    (g.live ? t("Play now", "കളിക്കൂ") : t("Preview game", "കൂടുതൽ കാണാം")) +
+    icon(g.live && !g.page ? "out" : "arrow");
   $("#duration").innerHTML = icon("time", 17) + g.duration[lang];
   $("#counter").textContent = "0" + (featured + 1) + " / 05";
   $("#prev").innerHTML = icon("back");
@@ -298,6 +306,6 @@ $("#guide").onclick = $("#research").onclick = () =>
 $("#about").onclick = () =>
   show(
     t("About Kalikkalam", "കളിക്കളം"),
-    `<p>${t("A playground for Kerala’s festival games. We’re starting with Onam, from the race on the backwaters to a courtyard full of flowers.", "കേരളത്തിലെ ഉത്സവക്കളികൾക്ക് ഒരിടം. കായലിലെ വള്ളംകളി മുതൽ മുറ്റത്തെ പൂക്കളം വരെ, ഓണത്തിലാണ് തുടക്കം.")}</p><p>${t("Four new games are in planning. Open a preview to see how each will work. Virtual Pookalam is live on its own site and uses its own room codes.", "നാലു പുതിയ കളികൾ ആസൂത്രണത്തിലാണ്. രൂപരേഖ തുറന്ന് ഓരോന്നും പരിചയപ്പെടാം. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
+    `<p>${t("A playground for Kerala’s festival games. We’re starting with Onam, from the race on the backwaters to a courtyard full of flowers.", "കേരളത്തിലെ ഉത്സവക്കളികൾക്ക് ഒരിടം. കായലിലെ വള്ളംകളി മുതൽ മുറ്റത്തെ പൂക്കളം വരെ, ഓണത്തിലാണ് തുടക്കം.")}</p><p>${t("Play Uriyadi here or explore three upcoming games. Virtual Pookalam is live on its own site and uses its own room codes.", "ഉറിയടി ഇവിടെ കളിക്കാം. മറ്റു മൂന്ന് കളികളുടെ രൂപരേഖയും കാണാം. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
   );
 render();

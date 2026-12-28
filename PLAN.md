@@ -12,7 +12,7 @@ The working name, exact durations, difficulty settings, multiplayer limits and r
 
 | Experience | First public mode | Why people return | Later mode |
 | --- | --- | --- | --- |
-| Uriyadi | Solo, three strikes in about 30 seconds | Learn the rope cue and beat a best streak | Pass the phone with the same three swings |
+| Uriyadi | Solo, three strikes or unlimited practice | Learn the rope cue and beat a best score | Pass the phone with the same three swings |
 | Vallam Kali | Solo, 60-second distance trial with a pace boat | Improve stroke accuracy and catch a previous run | Private live races, initially two boats and then up to four after load tests |
 | Vadamvali | Best of three against Maveli or a friend by room code | Manage grip and anticipate a burst | Group tournament with a spectator view |
 | Kuttiyum Kolum | Solo, best distance from three attempts | Find the sweet spot between launch angle and timing | Shared daily conditions, then optional fielders |
@@ -24,10 +24,11 @@ A first public version can display previews for unfinished games. Reserve **Play
 
 ### 1. Uriyadi · the rope tightens
 
-- Begin with the pot already moving above a shaded courtyard. The first practice swing is free. A woven band on the ground shows reach. Tap anywhere on the play area or press Space to swing.
-- Give the rope a visible tug before a lift. The first pot has a wide timing window, the second swings faster and the third changes height. Vary the next pass within limits and always leave a reachable window. Use a fixed-step pendulum and evaluate contact at the input timestamp.
-- A clean strike cracks the pot along its painted bands. Individual curved shards rotate and land with short shadows. A graze makes the pot wobble. A miss shows early or late and a small replay of the swing. Skip the splash and camera movement in reduced motion.
-- Count broken pots first and clean hits second. Use a slower, wide-window practice mode. Keep a one-tap rematch.
+The [playable prototype](uriyadi.html) starts with a swinging pot in a courtyard. A gold ring marks the reach of the stick. Tap anywhere on the play area or press Space to swing.
+
+- A fixed-step pendulum gives the position at the instant of input. The second pot swings faster. A rope tug warns of a lift on the last swing, followed by a reachable return pass.
+- Painted clay fragments tumble and bounce on impact. Misses show whether the player swung early, late or while the pot was too high.
+- A break earns one point and a centre hit earns two. Players can retry immediately or practise unlimited slower swings.
 
 ### 2. Vallam Kali · the whole boat catches the stroke
 
@@ -75,7 +76,7 @@ The interaction should reveal as much craft as zooming in on Pookalam petals. Sh
 ## Delivery order and gates
 
 1. **Concept review, current stage.** Show the bilingual concept to Kerala players of different ages. Ask them to find a game, explain it in one sentence and find the one they can play today. Record confusing titles or controls.
-2. **Uriyadi playable prototype.** Build one courtyard with complete physics, feedback, practice and results. Proceed when at least four of five first-time testers can take a deliberate first swing without instruction and can explain a miss. Validate on a budget Android device and an iPhone.
+2. **Uriyadi playable prototype.** The first local build includes the courtyard, swing timing, feedback, practice and results. Proceed when at least four of five first-time testers can take a deliberate first swing without instruction and can explain a miss. Validate on a budget Android device and an iPhone.
 3. **Onam solo release.** Build Vallam Kali and Kuttiyum Kolum, then Maveli AI using the same input, pause, result and accessibility components. Link Pookalam from day one. Test low-power mode, resize, interruption and restart.
 4. **Private matches.** Ship Vadamvali 1v1 first. Test two independent devices, duplicated input, late joins, temporary disconnect, host exit and an agreed result. Add boat races only after measuring fairness under latency.
 5. **Next festival.** Prototype Onasadya together or the Vishu observation activity according to the season. Reuse the hub and the room system where appropriate.
