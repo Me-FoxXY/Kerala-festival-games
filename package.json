@@ -3,12 +3,17 @@
   "private": true,
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "build": "esbuild scenes/main.js --bundle --target=es2020 --minify --outfile=intro.js"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "three": "0.180.0",
     "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }

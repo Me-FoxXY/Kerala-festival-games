@@ -43,10 +43,19 @@ Tap the play area, click or press **Space** when the pot crosses the gold ring. 
 
 **Practice** gives you unlimited slower swings. Use the pause button or Escape to pause, resume or restart. Switching tabs pauses play. The best score out of six and sound preference are saved locally when browser storage is available. Reduced motion keeps the timing cues while removing camera shake and extra particles.
 
+## Edit the 3D opening
+
+[Festival opening](previews/festival-intro.jpg) · [Mobile opening](previews/festival-mobile.jpg) · [Game selector](previews/desktop.jpg)
+
+The opening and the featured game share one Three.js canvas. Objects are built on first use. The renderer caps pixel density, lowers resolution when frames run slowly and pauses when the hero leaves the screen. The two festival cards use stills to avoid creating extra renderers. Browsers without WebGL 2 use the same set of stills throughout the opening.
+
+Use Node.js 20 or later. Run `npm ci` once, then run `npm run build` after editing the source in `scenes/`. Commit the generated `intro.js` alongside the source so local files and static hosts both work. Use `index.html#intro` to review the opening. Check swiping, Skip, Replay and reduced motion after changes.
+
 ## Files and attribution
 
 - `index.html`, `style.css`, `hub.js` implement the single-page design study. All entries are local editorial content.
-- `intro.js` builds the festival scenes from original SVG artwork. Canvas 2D renders a carpet of petals only when Virtual Pookalam is selected. The live page never loads a video.
+- `scenes/main.js` manages the camera, lighting and animation. `scenes/model.js` provides geometry and instancing, `scenes/festival.js` and `scenes/sports.js` build the models, and `scenes/petals.js` draws a procedural texture for the Pookalam tray. Three.js is bundled locally under the [MIT licence](assets/three-LICENSE.txt).
+- `assets/scene-*.webp` are transparent stills rendered from these models at the reduced-motion pose.
 - `assets/hero.webp` and `assets/atlas.webp` are original AI-generated concept illustrations. They appear in the game catalogue and previews.
 - `uriyadi.html` and `uriyadi.css` provide the bilingual game screen. `uriyadi.js` handles the pendulum, input timing, scoring and synthesized sound effects. `uriyadi-art.js` draws the rope, staff, clay fragments and petals on Canvas 2D.
 - `assets/courtyard.webp` and `assets/uriyadi.webp` are original AI-generated illustrations loaded only on the game page.

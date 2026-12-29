@@ -1,0 +1,2 @@
+# esbuild preserves the whitespace inside Three.js shader strings.
+/intro.js text eol=lf linguist-generated=true -whitespace

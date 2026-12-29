@@ -83,7 +83,7 @@ The interaction should reveal as much craft as zooming in on Pookalam petals. Sh
 
 ### Repository and runtime
 
-This concept has no build step. For future expansion, consider a lightweight TypeScript hub, a registry of game metadata and lazy-loaded game modules. The registry should carry slug, names in both languages, festival tags, controls, timing, available modes, source links, artwork, release state and optional external URL. Keep simulation, rendering and controls separate so that recorded inputs can be tested without graphics.
+The hub ships with a local Three.js bundle. Rebuild it with `npm run build` when changing the 3D scenes. For future expansion, consider a lightweight TypeScript hub, a registry of game metadata and lazy-loaded game modules. The registry should carry slug, names in both languages, festival tags, controls, timing, available modes, source links, artwork, release state and optional external URL. Keep simulation, rendering and controls separate so that recorded inputs can be tested without graphics.
 
 For timing games, start with local simulation. For private competition, use a WebSocket-capable service or managed room provider with a server-authoritative simulation, short-lived guest credentials, expiring codes, input sequence numbers, caps and reconnection grace. Use interpolation for remote positions. Never trust a client-supplied winner or send one database write per tap. Decide on a provider after latency tests from Kerala and a cost check. Solo play needs no backend.
 
