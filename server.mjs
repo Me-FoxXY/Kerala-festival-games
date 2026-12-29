@@ -18,7 +18,7 @@ const server = createServer(async (req, res) => {
   try {
     const path = req.url.split("?")[0].slice(1) || "index.html";
     if (
-      !/^(?:(?:index|uriyadi|vallam)\.html|(?:style|game|uriyadi|vallam)\.css|(?:intro|hub|uriyadi(?:-art)?|vallam(?:-art)?|rowing)\.js|assets\/[\w-]+\.(?:webp|svg|woff2|txt))$/.test(
+      !/^(?:(?:index|uriyadi|vallam)\.html|(?:style|game|uriyadi|vallam)\.css|(?:intro|hub|uriyadi(?:-art)?|vallam(?:-art)?|challenges|rowing)\.js|assets\/[\w-]+\.(?:webp|svg|woff2|txt))$/.test(
         path,
       )
     )
@@ -123,7 +123,8 @@ sockets.on("connection", (ws) => {
         else if (msg.type === "lobby" && crew.host === p && race?.done) room.race = null;
         else if (msg.type === "stroke" && race && !race.done) {
           if (crew.active(p.team, race.turn) !== p) return;
-          const result = R.stroke(race, p.team, msg.turn, at - (ws.delay || 0));
+          if (msg.step !== race.lanes[p.team].hits) return;
+          const result = R.stroke(race, p.team, msg.turn, at - (ws.delay || 0), msg.key);
           if (result) {
             room.touched = at;
             publish(room, { stroke: { team: p.team, ...result } });

@@ -122,12 +122,12 @@
       race.start += clock() - paused;
       paused = null;
       close();
-      dial.focus({ preventScroll: true });
+      (race.challenge.kind === "rhythm" ? dial : keys[0]).focus({ preventScroll: true });
     };
     dialog(
       "pause",
       tr("Paused", "ഇടവേള"),
-      tr("Tap when the white dot enters the gold arc.", "വെളുത്ത പുള്ളി സ്വർണനിറത്തിൽ എത്തുമ്പോൾ തൊടുക."),
+      instruction(),
       [
         [tr("Resume", "തുടരാം"), resume],
         [again, start],
@@ -141,8 +141,8 @@
       "help",
       tr("How to row", "തുഴയുന്ന വിധം"),
       tr(
-        "Tap Row or press Space when the white dot crosses the gold arc. Land three strokes in four seconds. A hit moves your boat 4 m, the middle scores 5 m and finishing early adds bonus metres.\n\nIn rooms, each crew sends one rower at a time. Seats rotate together. After 12 turns, the boat that travels farther wins.",
-        "വെളുത്ത പുള്ളി സ്വർണനിറത്തിൽ എത്തുമ്പോൾ തുഴയൂ ബട്ടൺ തൊടുക അല്ലെങ്കിൽ Space അമർത്തുക. നാല് സെക്കൻഡിൽ മൂന്ന് തവണ തുഴയണം. ഓരോ തവണയും 4 മീറ്റർ, നടുവിൽ 5 മീറ്റർ. നേരത്തെ പൂർത്തിയാക്കിയാൽ ബോണസ്.\n\nരണ്ട് ടീമിലെയും അംഗങ്ങൾ മാറിമാറി തുഴയണം. 12 ഊഴത്തിന് ശേഷം കൂടുതൽ ദൂരം പോയ ടീം ജയിക്കും.",
+        "Letters · Press the letter in the circle as the dot crosses gold. Use your keyboard or the four keys on screen.\n\nArrows · Match each direction as quickly as you can. No need to wait for gold.\n\nRhythm · Tap Row or press Space on gold.\n\nEach rower gets three strokes in four seconds. Earn 4 m per hit, 5 m for a perfect one and a speed bonus for finishing early. Crews rotate for 12 turns.",
+        "അക്ഷരങ്ങൾ · പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ വട്ടത്തിലെ അക്ഷരം കീബോർഡിലോ സ്ക്രീനിലോ അമർത്തൂ.\n\nഅമ്പുകൾ · കാണുന്ന ദിശ ഉടൻ അമർത്തൂ. മഞ്ഞയ്ക്കായി കാത്തിരിക്കേണ്ട.\n\nതാളം · പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ തുഴയൂ അല്ലെങ്കിൽ Space അമർത്തൂ.\n\nനാല് സെക്കൻഡിൽ മൂന്ന് തവണ തുഴയാം. ഓരോ തവണയും 4 മീറ്റർ, കൃത്യമായാൽ 5. നേരത്തേ തീർത്താൽ ബോണസ്. ആകെ 12 ഊഴം.",
       ),
       [[tr("Got it", "ശരി"), close]],
       close,
@@ -199,16 +199,73 @@
         : [[leave, home]];
     dialog("finish", title, details, buttons, room ? null : home);
   }
-  function feedback(hit) {
-    if (room && members().length > 1 && race.turn < R.turns - 1) {
-      text("#gain", hit.points ? "+" + metre(hit.points) : tr("Miss", "തെറ്റി"));
-      return;
+  const keys = Array.from(document.querySelectorAll("#choices button"));
+  const arrows = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓" };
+  const directions = {
+    ArrowLeft: tr("Left", "ഇടത്"),
+    ArrowUp: tr("Up", "മുകളിൽ"),
+    ArrowDown: tr("Down", "താഴെ"),
+    ArrowRight: tr("Right", "വലത്"),
+  };
+  function instruction() {
+    switch (race.challenge.kind) {
+      case "letters":
+        const letter = race.challenge.prompts[race.lanes[team()].hits];
+        return letter
+          ? tr("Press " + letter + " on gold", "മഞ്ഞയിൽ " + letter + " അമർത്തൂ")
+          : tr("Turn complete", "ഊഴം കഴിഞ്ഞു");
+      case "arrows":
+        return tr("Match arrows fast", "വേഗം അമ്പ് അമർത്തൂ");
+      default:
+        return tr("Tap Row on gold", "മഞ്ഞയിൽ തുഴയൂ");
     }
-    text("#gain", hit.points ? "+" + metre(hit.points) : tr("Miss", "തെറ്റി"));
+  }
+  function updatePrompt(l, me) {
+    const { kind, prompts, keys: options } = race.challenge;
+    const keyed = kind !== "rhythm",
+      done = l.hits === 3;
+    const key = prompts[l.hits];
+    const label = done ? "✓" : !me ? tr("Watch", "കാണൂ") : keyed ? arrows[key] || key : tr("Row", "തുഴയൂ");
+    $("#controls").dataset.kind = kind;
+    $("#controls").classList.toggle("keyed", keyed);
+    show("#choices", keyed);
+    keys.forEach((button, index) => {
+      if (!keyed) return;
+      const choice = options[index];
+      button.dataset.key = choice;
+      button.disabled = !me || done;
+      button.setAttribute("aria-label", directions[choice] || choice);
+      button.setAttribute("aria-keyshortcuts", choice);
+      const glyph = arrows[choice] || choice;
+      if (button.textContent !== glyph) button.textContent = glyph;
+    });
+    dial.classList.toggle("done", done);
+    dial.classList.toggle("watch", !me);
+    dial.setAttribute("aria-disabled", String(!me || done || keyed));
+    dial.setAttribute(
+      "aria-label",
+      me && !done && keyed
+        ? kind === "arrows"
+          ? instruction() + " · " + directions[key]
+          : instruction()
+        : label,
+    );
+    dial.tabIndex = keyed || done || !me ? -1 : 0;
+    text("#label", label);
+    target.style.transform = "rotate(" + ((R.target(race, l.hits) - R.windowSize) * 360 - 90) + "deg)";
+    pips.forEach((p, j) => p.classList.toggle("on", j < l.hits));
+  }
+  function feedback(hit) {
+    const wrong = hit.reason === "key";
+    const miss = wrong ? tr("Wrong key", "കീ തെറ്റി") : tr("Miss", "തെറ്റി");
+    text("#gain", hit.points ? "+" + metre(hit.points) : miss);
+    if (room && members().length > 1 && race.turn < R.turns - 1) return;
     text(
       "#next",
       !hit.points
-        ? tr("Wait for gold", "സ്വർണനിറം നോക്കൂ")
+        ? wrong
+          ? tr("Try again", "വീണ്ടും ശ്രമിക്കൂ")
+          : tr("Wait for gold", "മഞ്ഞ വരട്ടെ")
         : race.lanes[team()].bonus
           ? tr("Speed bonus +", "ബോണസ് +") + race.lanes[team()].bonus
           : hit.perfect
@@ -233,7 +290,7 @@
       l.hits === 3
         ? tr("Turn complete", "ഊഴം കഴിഞ്ഞു")
         : me
-          ? tr("Tap on gold", "മഞ്ഞയിൽ തൊടൂ")
+          ? instruction()
           : list[race.turn % list.length].online
             ? tr("Rowing now", "തുഴയുന്നു")
             : tr("Offline", "ഓഫ്‌ലൈൻ"),
@@ -247,45 +304,52 @@
           : tr("3 strokes", "3 തവണ"),
       );
     }
-    dial.classList.toggle("done", l.hits === 3);
-    dial.classList.toggle("watch", !me);
-    text("#label", l.hits === 3 ? "✓" : !me ? tr("Watch", "കാണൂ") : tr("Row", "തുഴയൂ"));
-    dial.setAttribute("aria-disabled", String(!me || l.hits === 3));
-    target.style.transform = "rotate(" + ((R.target(race, l.hits) - R.windowSize) * 360 - 90) + "deg)";
-    pips.forEach((p, j) => p.classList.toggle("on", j < l.hits));
+    updatePrompt(l, me);
   }
   target.setAttribute("stroke-dasharray", R.windowSize * 2 + " 1");
-  function stroke(stamp) {
-    if (!race || race.done || sheet.open || !active()) return;
+  function stroke(stamp, key) {
+    if (!race || race.done || sheet.open || !active() || !TurnChallenges.accepts(race.challenge, key)) return;
+    const lane = race.lanes[team()];
+    if (lane.hits >= 3) return;
+    const btn = keys.find((b) => b.dataset.key === key);
+    if (btn) {
+      btn.classList.add("pressed");
+      setTimeout(() => btn.classList.remove("pressed"), 140);
+    }
     if (room) {
-      send({ type: "stroke", turn: race.turn });
+      send({ type: "stroke", turn: race.turn, step: lane.hits, key });
       return;
     }
-    const result = R.stroke(race, 0, race.turn, stamp > 0 && stamp <= clock() ? stamp : now());
+    const result = R.stroke(race, 0, race.turn, stamp > 0 && stamp <= clock() ? stamp : now(), key);
     if (result) {
       update();
       feedback(result);
     }
   }
-  dial.onpointerdown = (e) => {
-    if (e.isPrimary && e.button === 0) {
-      e.preventDefault();
-      stroke(e.timeStamp);
-    }
-  };
-  dial.onclick = (e) => {
-    if (!e.detail) stroke(e.timeStamp);
-  };
+  for (const button of [dial, ...keys]) {
+    const play = (e) => stroke(e.timeStamp, button === dial ? "Space" : button.dataset.key);
+    button.onpointerdown = (e) => {
+      if (e.isPrimary && e.button === 0) {
+        e.preventDefault();
+        play(e);
+      }
+    };
+    button.onclick = (e) => {
+      if (!e.detail) play(e);
+    };
+  }
   document.addEventListener("keydown", (e) => {
-    if (!race || sheet.open || e.repeat) return;
-    if (e.code === "Escape") {
+    if (!race || sheet.open || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === "Escape") {
       if (room) $("#exit").click();
       else pause();
+      return;
     }
-    if (e.code === "Space" && (!e.target.closest("button,a") || e.target === dial)) {
-      e.preventDefault();
-      stroke(e.timeStamp);
-    }
+    const key = e.code === "Space" ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    if (key === "Space" && e.target.closest("button,a") && e.target !== dial) return;
+    if (!TurnChallenges.accepts(race.challenge, key)) return;
+    e.preventDefault();
+    stroke(e.timeStamp, key);
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pause();
@@ -303,7 +367,13 @@
         update();
       }
       while (bot.length && bot[0] <= R.elapsed(race, t)) {
-        R.stroke(race, 1, race.turn, race.start + race.turn * R.duration + bot.shift());
+        R.stroke(
+          race,
+          1,
+          race.turn,
+          race.start + race.turn * R.duration + bot.shift(),
+          race.challenge.prompts[race.lanes[1].hits],
+        );
         text("#blue", metre(race.lanes[1].metres));
       }
     }
@@ -314,7 +384,10 @@
       diff = Math.abs(R.target(race, l.hits) - a);
     dial.classList.toggle(
       "hot",
-      elapsed >= 0 && elapsed < R.duration && l.hits < 3 && Math.min(diff, 1 - diff) <= R.windowSize,
+      elapsed >= l.ready &&
+        elapsed < R.duration &&
+        l.hits < 3 &&
+        (race.challenge.kind === "arrows" || Math.min(diff, 1 - diff) <= R.windowSize),
     );
     bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, 1 - elapsed / R.duration)) + ")";
     marker.style.transform = "rotate(" + a * 360 + "deg)";
@@ -502,7 +575,11 @@
   photo
     .decode()
     .then(() => {
-      art = (window.gameStage || backwaters)($("canvas"), photo, matchMedia("(prefers-reduced-motion:reduce)"));
+      art = (window.gameStage || backwaters)(
+        $("canvas"),
+        photo,
+        matchMedia("(prefers-reduced-motion:reduce)"),
+      );
       window.addEventListener("resize", () => {
         art.resize();
         art.frame(clock(), race?.lanes);

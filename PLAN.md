@@ -32,14 +32,14 @@ The [playable prototype](uriyadi.html) starts with a swinging pot in a courtyard
 
 ### 2. Vallam Kali · the whole boat catches the stroke
 
-The [Vallam Kali prototype](vallam.html) uses a single timing circle for touch, mouse and keyboard. The side view shows both crews, moving paddles, wakes, reflections and distance markers. The computer plays by the same rules in solo mode.
+The [Vallam Kali prototype](vallam.html) rotates through timed letter matches, quick arrow reactions and classic rhythm rounds. Players can use touch, mouse or keyboard. The side view shows both crews, moving paddles, wakes, reflections and distance markers. The computer plays by the same rules in solo mode.
 
 - Two crews race for 12 four-second turns. Both active rowers get identical targets. Three quick strokes earn a speed bonus. Everyone sees both distances and the next rower in their crew.
-- For 1v1, 2v2 and 3v3 rooms, the server rotates the active pair, checks stroke timing and publishes results. The host can take everyone back to the same room. Test real phone latency and mobile reconnection before internet launch.
+- For 1v1, 2v2 and 3v3 rooms, the server rotates the active pair, checks the prompt, stroke number and timing, then publishes results. The host can take everyone back to the same room. Test real phone latency and mobile reconnection before internet launch.
 
 ### 3. Vadamvali · the ribbon turns
 
-- Reuse the two-crew room and paired turns from Vallam Kali. Each active pair competes to move the ribbon. The first round teaches the red knot and two finish lines. Tap in short bursts or hold for a steady pull. Releasing restores grip. Cap the effective tap rate, tune hold to compete, and ignore keyboard auto-repeat.
+- Reuse the two-crew room and paired turns from Vallam Kali. Use the shared prompts in `challenges.js` for grip challenges. For example, match a short set of directions to regain footing or press the displayed letter on the beat for a coordinated pull. Each active pair competes to move the ribbon. The first round teaches the red knot and two finish lines. Tap in short bursts or hold for a steady pull. Releasing restores grip. Cap the effective tap rate, tune hold to compete, and ignore keyboard auto-repeat.
 - Animate feet bracing, rope slack giving way to tension, dust at the heels and the ribbon flicking when momentum changes. Give the knot contrasting stripes and a position indicator for players who cannot distinguish the colours.
 - Pull past the opposing threshold on your side to score. At 20 seconds, the side with more ground wins. A tie gets a short extra pull, then a draw. First to two round wins takes the game.
 - Maveli is a friendly original character. Give him visible preparation, rest periods and the same grip rules. The AI never reads a future button press. For 1v1, send input to the room server and let it decide the ribbon position.

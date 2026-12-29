@@ -23,15 +23,18 @@ test("balanced crews rotate in pairs, including after a reconnect", () => {
   group.remove(seats[0]);
   assert.equal(group.balanced, false);
 });
+function play(r, team, turn, t) {
+  return R.stroke(r, team, turn, t, r.challenge.prompts[r.lanes[team].hits] ?? r.challenge.prompts[0]);
+}
 test("strokes outside the active turn, repeated input and taps before the start cannot score", () => {
   const r = R.start(0, 42);
-  assert.equal(R.stroke(r, 0, 0, r.start - 1), null);
-  assert.equal(R.stroke(r, 1, 1, r.start + 500), null);
-  assert.equal(R.stroke(r, 0, 0, r.start).points, 0);
-  assert.equal(R.stroke(r, 0, 0, r.start + 300), null);
-  assert.equal(R.stroke(r, 0, 0, r.start + R.duration), null);
+  assert.equal(play(r, 0, 0, r.start - 1), null);
+  assert.equal(play(r, 1, 1, r.start + 500), null);
+  assert.equal(play(r, 0, 0, r.start).points, 0);
+  assert.equal(play(r, 0, 0, r.start + 300), null);
+  assert.equal(play(r, 0, 0, r.start + R.duration), null);
   assert.equal(R.advance(r, r.start + R.duration), true);
-  assert.equal(R.stroke(r, 0, 0, r.start + R.duration + 450), null);
+  assert.equal(play(r, 0, 0, r.start + R.duration + 450), null);
   assert.equal(r.lanes[0].metres, 0);
 });
 test("the two crews can hit identical targets and finishing sooner earns a bonus", () => {
@@ -39,11 +42,11 @@ test("the two crews can hit identical targets and finishing sooner earns a bonus
   const times = R.opponent(r, () => 0.5);
   for (let i = 0; i < 3; i++) {
     const t = r.start + times[i];
-    assert.ok(R.stroke(r, 0, 0, t).perfect);
-    assert.ok(R.stroke(r, 1, 0, t + R.lap).perfect);
+    assert.ok(play(r, 0, 0, t).perfect);
+    assert.ok(play(r, 1, 0, t + R.lap).perfect);
   }
   assert.ok(r.lanes[0].metres > r.lanes[1].metres);
-  assert.equal(R.stroke(r, 0, 0, r.start + 3600), null);
+  assert.equal(play(r, 0, 0, r.start + 3600), null);
   const total = r.lanes[0].metres;
   R.advance(r, r.start + R.duration);
   assert.equal(r.lanes[0].hits, 0);
@@ -55,11 +58,64 @@ test("all targets are reachable over 12 turns and scoring closes at the finish",
     for (let i = 0; i < R.turns; i++) {
       const t = r.start + i * R.duration;
       R.advance(r, t);
-      for (const dt of R.opponent(r, () => 0.5)) assert.ok(R.stroke(r, 0, i, t + dt)?.perfect);
+      for (const dt of R.opponent(r, () => 0.5)) assert.ok(play(r, 0, i, t + dt)?.perfect);
     }
     assert.equal(r.lanes[0].perfect, 36);
     R.advance(r, r.start + R.turns * R.duration);
     assert.equal(r.done, true);
-    assert.equal(R.stroke(r, 1, 11, r.start + 11 * R.duration + 750), null);
+    assert.equal(play(r, 1, 11, r.start + 11 * R.duration + 750), null);
   }
+});
+test("a different prompt order cannot be bypassed with the old Row action", () => {
+  const r = R.start(100, 25);
+  const [first, second] = r.challenge.prompts;
+  const beat = r.start + R.target(r, 0) * R.lap;
+  for (const invalid of [undefined, "Space", null, "ArrowUp", 1, {}, [first]]) {
+    assert.equal(R.stroke(r, 0, 0, beat, invalid), null);
+  }
+  assert.equal(R.stroke(r, 0, 0, beat, second).reason, "key");
+  assert.equal(R.stroke(r, 0, 0, beat + 20, first), null);
+  assert.equal(r.lanes[0].hits, 0);
+  assert.equal(R.stroke(r, 1, 0, beat, first).points, 5);
+  assert.equal(R.stroke(r, 0, 0, beat + R.lap, first).points, 5);
+  assert.equal(r.lanes[0].metres, r.lanes[1].metres);
+});
+test("arrow prompts reward reaction speed without a beat and rhythm requires Space", () => {
+  const r = R.start(0, 19),
+    t = r.start + R.duration;
+  R.advance(r, t);
+  assert.equal(r.challenge.kind, "arrows");
+  const [a, b, c] = r.challenge.prompts;
+  assert.equal(R.stroke(r, 0, 1, t + 110, b).points, 0);
+  assert.equal(R.stroke(r, 0, 1, t + 350, a), null);
+  assert.equal(R.stroke(r, 0, 1, t + 500, a).points, 5);
+  assert.equal(R.stroke(r, 0, 1, t + 501, b), null);
+  assert.equal(R.stroke(r, 0, 1, t + 1300, b).points, 4);
+  assert.equal(R.stroke(r, 0, 1, t + 1650, c).points, 5 + Math.floor(2350 / 350));
+  R.advance(r, t + R.duration);
+  assert.equal(r.challenge.kind, "rhythm");
+  const beat = t + R.duration + R.lap * R.target(r, 0);
+  assert.equal(R.stroke(r, 0, 2, beat, a), null);
+  assert.equal(R.stroke(r, 0, 2, beat, "Space").points, 5);
+});
+test("all crew sizes rotate through every challenge with shared, distinct prompts", () => {
+  const r = R.start(100, 788),
+    copy = R.start(1000, 788),
+    types = [];
+  for (let turn = 0; turn < R.turns; turn++) {
+    R.advance(r, r.start + turn * R.duration);
+    R.advance(copy, copy.start + turn * R.duration);
+    assert.deepEqual(r.challenge, copy.challenge);
+    const { kind, keys, prompts } = r.challenge;
+    types.push(kind);
+    if (kind === "rhythm") continue;
+    assert.equal(new Set(keys).size, 4);
+    assert.equal(new Set(prompts).size, 3);
+    for (const k of prompts) assert.ok(keys.includes(k));
+  }
+  for (const n of [1, 2, 3]) {
+    for (let seat = 0; seat < n; seat++)
+      assert.equal(new Set(types.filter((_, i) => i % n === seat)).size, 3);
+  }
+  assert.notDeepEqual(R.start(0, 1).challenge, R.start(0, 2).challenge);
 });

@@ -9,6 +9,7 @@
     <link rel="preload" href="assets/backwaters.webp" as="image" />
     <link rel="stylesheet" href="vallam.css" />
     <link rel="stylesheet" href="game.css" />
+    <script defer src="challenges.js"></script>
     <script defer src="rowing.js"></script>
     <script defer src="vallam-art.js"></script>
     <script defer src="intro.js"></script>
@@ -43,9 +44,7 @@
           >
         </div>
         <h1 data-ml="വള്ളംകളി">Vallam Kali</h1>
-        <p data-ml="ഒറ്റയ്ക്ക് തുഴയാം, അല്ലെങ്കിൽ കൂട്ടുകാരുമായി മത്സരിക്കാം.">
-          Race solo or bring your crew to the backwaters.
-        </p>
+        <p data-ml="അക്ഷരവും അമ്പും നോക്കി താളത്തിൽ തുഴയൂ.">Match letters, follow arrows and row to the beat.</p>
         <div class="actions">
           <button class="gold" id="solo" disabled>
             <svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor" /></svg
@@ -86,8 +85,13 @@
               />
               <g id="hand"><circle cx="80" cy="12" r="10" fill="#fff" stroke="#083938" stroke-width="3" /></g>
             </svg>
-            <span id="label" data-ml="തുഴയൂ">Row</span><span id="pips"><i></i><i></i><i></i></span>
+            <span aria-live="polite" id="label" data-ml="തുഴയൂ">Row</span
+            ><span id="pips"><i></i><i></i><i></i></span>
           </button>
+          <div id="choices" role="group" aria-label="Stroke keys" data-label="തുഴയാനുള്ള കീകൾ" hidden>
+            <button type="button"></button><button type="button"></button> <button type="button"></button
+            ><button type="button"></button>
+          </div>
           <div id="feedback"><strong id="gain" aria-live="polite"></strong><span id="next"></span></div>
         </div>
       </section>

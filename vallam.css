@@ -660,3 +660,149 @@ header {
     top: 25%;
   }
 }
+
+/* Stable keys flank the cue so both thumbs can stay near their buttons. */
+#controls.keyed {
+  --key: clamp(48px, 6vw, 74px);
+  --cue: clamp(96px, 18vh, 154px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--key) var(--key) var(--cue) var(--key) var(--key) minmax(0, 1fr);
+  grid-template-rows: auto;
+  column-gap: clamp(7px, 1.35vw, 18px);
+  bottom: max(4vh, env(safe-area-inset-bottom));
+}
+#choices {
+  display: contents;
+}
+#choices button {
+  grid-row: 1;
+  pointer-events: auto;
+  touch-action: none;
+  font-size: clamp(23px, 3.7vh, 32px);
+  width: var(--key);
+  height: var(--key);
+  min-height: 44px;
+  padding: 0;
+  font-weight: 700;
+  border: 1px solid #ffecca99;
+  background: #3d261ee3;
+  color: var(--cream);
+  border-radius: 9px;
+  box-shadow:
+    inset 0 -4px #130e0a55,
+    0 3px 9px #140b072e;
+  transition: background 0.09s;
+}
+#choices button:active:not(:disabled),
+#choices button.pressed {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: inset 0 -3px #bd9a66;
+}
+#choices button:nth-child(1) {
+  grid-column: 2;
+}
+#choices button:nth-child(2) {
+  grid-column: 3;
+}
+#choices button:nth-child(3) {
+  grid-column: 5;
+}
+#choices button:nth-child(4) {
+  grid-column: 6;
+}
+#controls.keyed #row {
+  grid-area: 1/4;
+  width: var(--cue);
+  min-height: 0;
+  pointer-events: none;
+  color: #ffdea3;
+  font-size: clamp(29px, 5.5vh, 50px);
+  gap: 3px;
+  line-height: 1.1;
+}
+#controls.keyed #row.watch {
+  font-size: clamp(14px, 2vh, 20px);
+}
+#controls.keyed #row.hot {
+  color: #fff6d9;
+}
+#controls[data-kind="arrows"] :is(#hand, #target) {
+  display: none;
+}
+#controls[data-kind="arrows"] #label,
+#controls[data-kind="arrows"] #choices button {
+  font-family: "Segoe UI Symbol", Arial, sans-serif;
+}
+#controls.keyed #info {
+  grid-area: 1/1;
+  padding-right: 1vw;
+}
+#controls.keyed #feedback {
+  grid-area: 1/7;
+  padding-left: 1vw;
+}
+#controls #row #label {
+  overflow: visible;
+}
+@media (max-width: 850px) and (orientation: portrait) {
+  #controls.keyed {
+    --key: clamp(44px, 14vw, 72px);
+    --cue: clamp(84px, min(27vw, 15.5vh), 142px);
+    grid-template-columns: 0 var(--key) var(--key) var(--cue) var(--key) var(--key) 0;
+    grid-template-rows: auto auto;
+    justify-content: center;
+    gap: clamp(5px, 1.8vw, 14px);
+    bottom: max(3.5vh, env(safe-area-inset-bottom));
+    padding: 0;
+  }
+  #controls.keyed #info {
+    grid-area: 1/1/2/5;
+    justify-self: start;
+  }
+  #controls.keyed #feedback {
+    grid-area: 1/4/2/8;
+    justify-self: end;
+  }
+  #controls.keyed :is(#info, #feedback) {
+    width: 46vw;
+    max-width: 210px;
+    gap: 0;
+    padding: 0;
+    text-align: center;
+  }
+  #controls.keyed #row,
+  #choices button {
+    grid-row: 2;
+  }
+  #controls.keyed #row {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+  #controls.keyed #row.watch {
+    font-size: 14px;
+  }
+  #controls.keyed #hint:lang(ml) {
+    font-size: 11px;
+    white-space: normal;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #controls.keyed {
+    --key: clamp(44px, 6.7vw, 60px);
+    --cue: clamp(78px, 22vh, 108px);
+    column-gap: 1vw;
+    bottom: max(2vh, env(safe-area-inset-bottom));
+    padding: 0;
+  }
+  #controls.keyed strong:lang(ml) {
+    font-size: clamp(12px, 2.1vw, 16px);
+  }
+  #controls.keyed :is(#hint, #next) {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #choices button {
+    transition: none;
+  }
+}

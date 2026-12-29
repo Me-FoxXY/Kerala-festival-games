@@ -21,7 +21,13 @@ The room server stores temporary matches in memory. There are no player accounts
 
 [Desktop preview](previews/vallam.jpg) · [Phone preview](previews/vallam-mobile.jpg)
 
-Choose **Race solo** to race the computer as Red. Tap **Row** or press **Space** as the white dot crosses the gold arc. Each four-second turn gives you three successful strokes. Each hit earns 4 metres, or 5 near the centre. Finishing all three early adds a metre for every 350 ms left. A miss costs time. The longer distance after 12 turns wins. Escape pauses solo play. A live race keeps going when a player leaves the tab.
+Choose **Race solo** to race the computer as Red. Both solo and team races cycle through three challenges. Each four-second turn gives you three strokes.
+
+- **Letters** — Press the letter shown in the circle when the white dot crosses gold. Type it or tap one of the four on-screen keys.
+- **Arrows** — Match the direction immediately using the arrow keys or the on-screen buttons. There is no timing arc.
+- **Rhythm** — Tap **Row** or press **Space** as the dot crosses gold.
+
+A hit earns 4 metres. Hit the centre of the arc or match an arrow within 600 ms for 5 metres. Finishing all three early adds a metre for every 350 ms left. A miss costs time and keeps the same prompt. The longer distance after 12 turns wins. Escape pauses solo play. A live race keeps going when a player leaves the tab.
 
 ### Host a team race
 
@@ -63,6 +69,7 @@ Use Node.js 20 or later. Run `npm ci` once, then run `npm run build` after editi
 - `uriyadi.html` and `uriyadi.css` provide the bilingual game screen. `uriyadi.js` handles the pendulum, input timing, scoring and synthesized sound effects. `scenes/court.js` models the rope, thrown clay, garland, staff, fragments and petals. `uriyadi-art.js` supplies the Canvas fallback.
 - `assets/courtyard.webp` and `assets/uriyadi.webp` are original AI-generated illustrations loaded only on the game page.
 - `vallam.html`, `vallam.css` and `vallam.js` provide the racing screen and room controls. `scenes/regatta.js` animates the boats, crews and spray. `scenes/lake.js` shades water and reflections over the original AI-generated `assets/backwaters.webp` landscape. `vallam-art.js` supplies the Canvas fallback.
+- `challenges.js` generates reusable letter, direction and rhythm prompts. Both crews receive the same prompts in order and each crew progresses independently. The server checks the active seat, turn, stroke index, input and timing.
 - `rowing.js` shares timing and scoring between the game and `server.mjs`. The reusable `crews.mjs` holds team membership, turn rotation and reconnection.
 - The flower mark is an original SVG. The opening uses DM Sans and Noto Sans Malayalam. Font licences are in `assets`. The game menus share the typography and controls defined in `game.css`.
 - Research links accompany each idea. No source photographs, recordings or song transcriptions are included.

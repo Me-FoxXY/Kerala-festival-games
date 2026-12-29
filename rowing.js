@@ -1,14 +1,45 @@
 // Shared by the local opponent, the browser dial and the room referee.
 globalThis.Rowing = (() => {
+  const C = typeof module === "undefined" ? globalThis.TurnChallenges : require("./challenges.js");
+  // Four rounds of each type. Even when seats rotate every two or three
+  // turns, everyone gets to play all three kinds.
+  const rotation = [
+    "letters",
+    "arrows",
+    "rhythm",
+    "letters",
+    "rhythm",
+    "letters",
+    "arrows",
+    "rhythm",
+    "arrows",
+    "rhythm",
+    "letters",
+    "arrows",
+  ];
+  function challenge(seed, turn) {
+    let state = Math.imul(seed + 1, 0x85ebca6b) ^ Math.imul(turn + 1, 0x9e3779b1);
+    return C.create(rotation[turn], () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 4294967296;
+    });
+  }
   const duration = 4000,
-    turns = 12,
+    turns = rotation.length,
     lap = 1320,
     windowSize = 0.118;
   function lane() {
-    return { metres: 0, hits: 0, last: -1, bonus: 0, strokes: 0, perfect: 0 };
+    return { metres: 0, hits: 0, ready: 0, shown: 0, bonus: 0, strokes: 0, perfect: 0 };
   }
   function start(now, seed = Math.floor(Math.random() * 1000)) {
-    return { start: now + 3200, turn: 0, seed, lanes: [lane(), lane()], done: false };
+    return {
+      start: now + 3200,
+      turn: 0,
+      seed,
+      challenge: challenge(seed, 0),
+      lanes: [lane(), lane()],
+      done: false,
+    };
   }
   const elapsed = (r, now) => now - r.start - r.turn * duration;
   // Both crews get exactly the same three angular targets, even after a miss.
@@ -28,14 +59,15 @@ globalThis.Rowing = (() => {
       return true;
     }
     r.turn = n;
+    r.challenge = challenge(r.seed, n);
     for (const l of r.lanes) {
       l.hits = 0;
-      l.last = -1;
+      l.ready = l.shown = 0;
       l.bonus = 0;
     }
     return true;
   }
-  function stroke(r, team, turn, now) {
+  function stroke(r, team, turn, now, key) {
     const l = r.lanes[team],
       t = elapsed(r, now);
     if (
@@ -45,14 +77,23 @@ globalThis.Rowing = (() => {
       t < 0 ||
       t >= duration ||
       l.hits >= 3 ||
-      (l.last >= 0 && t - l.last < 340)
+      t < l.ready ||
+      !C.accepts(r.challenge, key)
     )
       return null;
-    l.last = t;
-    const d = Math.abs(target(r, l.hits) - ((t / lap) % 1));
-    const error = Math.min(d, 1 - d);
-    if (error > windowSize) return { points: 0, perfect: false };
-    const perfect = error < 0.056;
+    l.ready = t + 340;
+    if (!C.matches(r.challenge, l.hits, key)) return { points: 0, perfect: false, reason: "key" };
+    let perfect;
+    if (r.challenge.kind === "arrows") {
+      perfect = t - l.shown <= 600;
+      l.ready = t + 150;
+    } else {
+      const d = Math.abs(target(r, l.hits) - ((t / lap) % 1));
+      const error = Math.min(d, 1 - d);
+      if (error > windowSize) return { points: 0, perfect: false, reason: "timing" };
+      perfect = error < 0.056;
+    }
+    l.shown = t;
     l.strokes++;
     l.hits++;
     if (perfect) l.perfect++;
@@ -63,6 +104,10 @@ globalThis.Rowing = (() => {
   }
   // Plan the computer crew's single attempt per pass independently of the player.
   function opponent(r, random = Math.random) {
+    if (r.challenge.kind === "arrows") {
+      let at = 0;
+      return Array.from({ length: 3 }, () => (at += 390 + random() * 400));
+    }
     const times = [];
     let t = 0;
     for (let i = 0; i < 3; i++) {
