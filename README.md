@@ -8,12 +8,12 @@ Open `index.html` directly in a browser. The hub and solo games need no installa
 
 ## Try the concept
 
-On the first visit, petals settle into a pookalam around കളിക്കളം and the five game motifs. Its centre then becomes the featured game. Use **Skip intro** or Escape to go straight to play. Choose **Replay intro** in the footer to see it again. Reduced motion skips the automatic opening and shows a still design on replay. Use [the opening link](index.html#intro) for a fresh preview or [the games link](index.html#games) to skip it.
+The opening moves from Vishu and Thrissur Pooram to village games and an Onam boat race. Use **Skip intro** or Escape to go straight to play. Choose **Replay intro** in the footer to see it again. Reduced motion skips the automatic opening and shows the scenes without animation on replay. Use [the opening link](index.html#intro) for a fresh preview or [the games link](index.html#games) to skip it.
 
-1. Use the arrows or swipe across the flower carpet to change the featured game. The other four appear below it.
+1. Use the arrows or swipe across the artwork to change the featured game. The other four appear below it.
 2. Filter the remaining games by **Solo** or **With friends**. Play **[Vallam Kali](vallam.html)** or **[Uriyadi](uriyadi.html)**, or preview the two upcoming games.
 3. Choose **Virtual Pookalam** to open [the existing game](https://virtual-pookalam-gray.vercel.app/) in its own tab. Its data and room codes stay there.
-4. Open **Festival guide** to explore future ideas, or switch languages. The concept remembers the language on this device and whether the intro has played in the current tab.
+4. Explore **Vishu Morning** and **Kudamattom Colours** as game concepts below the collection. Open **Festival guide** for more ideas. The concept remembers the language on this device and whether the intro has played in the current tab.
 
 The room server stores temporary matches in memory. There are no player accounts, production databases or analytics.
 
@@ -46,7 +46,7 @@ Tap the play area, click or press **Space** when the pot crosses the gold ring. 
 ## Files and attribution
 
 - `index.html`, `style.css`, `hub.js` implement the single-page design study. All entries are local editorial content.
-- `intro.js` draws the opening in Canvas 2D. It paints individual petals from a colour drawing and caches each design for repeat visits within the page. The live page never loads a video.
+- `intro.js` builds the festival scenes from original SVG artwork. Canvas 2D renders a carpet of petals only when Virtual Pookalam is selected. The live page never loads a video.
 - `assets/hero.webp` and `assets/atlas.webp` are original AI-generated concept illustrations. They appear in the game catalogue and previews.
 - `uriyadi.html` and `uriyadi.css` provide the bilingual game screen. `uriyadi.js` handles the pendulum, input timing, scoring and synthesized sound effects. `uriyadi-art.js` draws the rope, staff, clay fragments and petals on Canvas 2D.
 - `assets/courtyard.webp` and `assets/uriyadi.webp` are original AI-generated illustrations loaded only on the game page.

@@ -2,7 +2,7 @@
 
 ## Decision
 
-Offer **five experiences from one page**. Four original games each test a different skill. Virtual Pookalam stays independent and gives groups an immediate creative activity. Keep Onam front and centre for the first edition. Rotate the spotlight as more festivals join.
+Offer **five experiences from one page**. Four original games each test a different skill. Virtual Pookalam stays independent and gives groups an immediate creative activity. Show festivals across the year in the opening. Keep Onam prominent in the first game collection alongside previews inspired by Vishu and Thrissur Pooram.
 
 **Feature Vallam Kali. Build Uriyadi first.** The boat and its reflection establish the visual identity. The pot lets us test the harder product question cheaply. Can a first-time player see a moving target, understand the cue, strike with one thumb and immediately want another go?
 

@@ -144,9 +144,8 @@ footer button:hover,
   min-height: 585px;
   max-height: 1160px;
   color: var(--cream);
-  background:
-    radial-gradient(ellipse at 63% 48%, #ac5235, transparent 73%),
-    linear-gradient(165deg, #6e241d, #903a28 70%, #6d251f);
+  background: #14383a;
+  transition: background-color 0.8s;
 }
 .hero:before,
 .hero:after {
@@ -158,42 +157,16 @@ footer button:hover,
 }
 .hero:before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' width='220' height='220'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23t)' opacity='.45'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  opacity: 0.56;
-}
-.hero:after {
-  background: linear-gradient(180deg, #20090650, transparent 22%, transparent 85%, #42130613);
+  mix-blend-mode: soft-light;
+  opacity: 0.62;
   z-index: 0;
 }
+
 #scene {
-  width: clamp(72vw, 124vh, 87vw);
-  aspect-ratio: 1;
   position: absolute;
-  left: 75%;
-  top: 51%;
   transform: translate(-50%, -50%);
   z-index: -1;
   pointer-events: none;
-}
-#scene canvas,
-#scene .core {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-}
-#scene .loose {
-  width: 110%;
-  height: 110%;
-  inset: -5%;
-}
-#scene .wreath {
-  filter: drop-shadow(4px 9px 6px #25090065);
-}
-#scene .core {
-  width: 62.4%;
-  height: 62.4%;
-  inset: 18.8%;
 }
 .hero-copy,
 .welcome,
@@ -516,9 +489,6 @@ article .art {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 34px;
   }
-  #scene {
-    left: 79%;
-  }
   .hero-copy,
   .welcome {
     max-width: 31vw;
@@ -554,11 +524,6 @@ article .art {
   #language {
     padding: 0 10px;
     font-size: 13px;
-  }
-  #scene {
-    width: min(112vw, 68svh);
-    top: calc(50% - 126px);
-    left: 53%;
   }
   .hero-copy,
   .welcome {
@@ -621,11 +586,6 @@ article .art {
   #language svg {
     display: none;
   }
-  #scene {
-    width: min(124vw, 60svh);
-    left: 53%;
-    top: calc(50% - 113px);
-  }
   .heading,
   .footer-links {
     align-items: flex-start;
@@ -685,10 +645,6 @@ article .art {
 }
 
 @media (max-width: 650px) and (max-height: 730px) {
-  #scene {
-    width: min(108vw, 58svh);
-    top: calc(50% - 91px);
-  }
   .hero-copy,
   .welcome,
   #pager,
@@ -713,10 +669,6 @@ article .art {
   }
 }
 @media (max-width: 650px) and (max-height: 625px) {
-  #scene {
-    width: min(108vw, 55svh);
-    top: calc(50% - 88px);
-  }
   .hero-copy .eyebrow {
     display: none;
   }
@@ -734,11 +686,6 @@ article .art {
   .hero {
     min-height: 320px;
     height: 100svh;
-  }
-  #scene {
-    width: 76vw;
-    left: 78%;
-    top: 51%;
   }
   .hero-copy,
   .welcome {
@@ -867,10 +814,6 @@ article .art {
 }
 
 @media (min-width: 651px) and (max-aspect-ratio: 1/1) {
-  #scene {
-    width: min(98vw, 63svh);
-    top: calc(50% - 112px);
-  }
   .hero-copy,
   .welcome {
     max-width: 86vw;
@@ -886,4 +829,364 @@ article .art {
 }
 .hero {
   touch-action: pan-y pinch-zoom;
+}
+
+.inks {
+  position: absolute;
+}
+
+.hero:after {
+  z-index: -2;
+  transition: opacity 0.8s;
+  background: radial-gradient(ellipse at 71% 44%, #57837d, #224d4d 48%, #123437 90%);
+}
+.hero:is([data-art="pooram"], [data-art="flower"]) {
+  background: #792d23;
+}
+.hero:is([data-art="pooram"], [data-art="flower"]):after {
+  opacity: 0;
+}
+.hero[data-art="vishu"] {
+  background: #2f4930;
+}
+.hero[data-art="vishu"]:after {
+  opacity: 0.42;
+}
+.hero:is([data-art="vadam"], [data-art="sports"], [data-art="pot"], [data-art="kutti"]) {
+  background: #8a452e;
+}
+.hero:is([data-art="vadam"], [data-art="sports"], [data-art="pot"], [data-art="kutti"]):after {
+  opacity: 0.22;
+}
+
+#scene {
+  width: min(64vw, 114svh);
+  left: 68%;
+  top: 52%;
+  aspect-ratio: 9/8;
+  mask-image: linear-gradient(to right, transparent, black 9%, black 93%, transparent);
+}
+#scene > div {
+  position: absolute;
+  inset: 0;
+}
+#scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+#scene canvas {
+  position: absolute;
+  height: 95%;
+  width: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+#chapter {
+  min-height: 1.5em;
+}
+#chapter:before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+#scene .swing {
+  transform-origin: 0px -380px;
+  animation: pendulum 3s ease-in-out infinite alternate;
+}
+#scene .sailing {
+  animation: sail 1.6s cubic-bezier(0.16, 0.71, 0.28, 1) both;
+}
+#scene .paddle {
+  animation: paddle 1.5s ease-in-out infinite;
+}
+#scene .lean {
+  animation: lean 1.5s ease-in-out infinite;
+}
+#scene .birds {
+  animation: flyingbirds 11s linear infinite alternate;
+}
+#scene .foam,
+#scene .ripples {
+  animation: current 2.8s ease-in-out infinite alternate;
+}
+#scene .flame {
+  animation: flame 0.55s ease-in-out infinite alternate;
+}
+#scene .sway {
+  animation: sway 2s ease-in-out infinite alternate;
+}
+#scene .parasol {
+  animation: open-umbrella 1.05s cubic-bezier(0.22, 0.77, 0.32, 1) both;
+}
+#scene .beat {
+  animation: drumming 0.43s infinite alternate;
+}
+#scene .pull {
+  animation: pulling 1.5s ease-in-out infinite alternate;
+}
+#scene .bat {
+  transform-origin: 0px 175px;
+  animation: striking 2.5s ease-in-out infinite;
+}
+#scene .flying {
+  animation: flight 2.5s ease-in-out infinite;
+}
+#scene .branch {
+  animation: branch 1.2s ease-out;
+}
+#scene .rise {
+  animation: rise 1.1s cubic-bezier(0.15, 0.76, 0.32, 1);
+}
+@keyframes rise {
+  from {
+    translate: 0 65px;
+    opacity: 0.3;
+  }
+}
+@keyframes branch {
+  from {
+    translate: 0 -60px;
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes flame {
+  from {
+    transform: scale(0.96, 1);
+  }
+  to {
+    transform: skewX(6deg) scale(0.95, 0.9);
+  }
+}
+@keyframes open-umbrella {
+  from {
+    transform: translateY(150px) scaleX(0.25);
+  }
+}
+@keyframes drumming {
+  to {
+    transform: rotate(10deg);
+  }
+}
+@keyframes pulling {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+@keyframes striking {
+  0%,
+  100% {
+    transform: rotate(7deg);
+  }
+  56% {
+    transform: rotate(-32deg);
+  }
+}
+@keyframes flight {
+  0%,
+  100% {
+    transform: translate(72px, 88px) rotate(20deg);
+  }
+  50% {
+    transform: translate(0, -140px) rotate(380deg);
+  }
+}
+@keyframes pendulum {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes sail {
+  from {
+    transform: translateX(-225px);
+  }
+}
+@keyframes current {
+  to {
+    transform: translateX(-31px);
+    opacity: 0.55;
+  }
+}
+@keyframes flyingbirds {
+  to {
+    translate: 90px -45px;
+  }
+}
+@keyframes paddle {
+  0%,
+  100% {
+    transform: rotate(-46deg) translateY(-3px);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+  78% {
+    transform: rotate(-27deg) translateY(-12px);
+  }
+}
+@keyframes lean {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(-13deg);
+  }
+}
+#festivals {
+  margin-top: clamp(55px, 8vw, 110px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(35px, 5vw, 75px);
+}
+.festivals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw, 38px);
+  margin-top: 32px;
+}
+.festivals button {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: #2a514a;
+  color: var(--cream);
+  text-align: left;
+  justify-content: flex-start;
+  min-height: clamp(180px, 20vw, 320px);
+}
+.festivals #pooram {
+  background: #7c3529;
+}
+.festivals button > svg {
+  position: absolute;
+  right: -3%;
+  width: 56%;
+  transition: transform 0.5s;
+}
+.festivals button:hover > svg {
+  transform: scale(1.04);
+}
+.festivals span {
+  width: 56%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 9px;
+  padding: 6%;
+  z-index: 1;
+}
+.festivals b {
+  font-size: clamp(23px, 2.55vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+.festivals b:lang(ml) {
+  font-size: clamp(16px, 1.75vw, 32px);
+  line-height: 1.5;
+}
+.festivals small {
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .festivals {
+    grid-template-columns: 1fr;
+  }
+  .festivals button {
+    min-height: clamp(176px, 38vw, 300px);
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 720px) {
+  #scene {
+    width: min(101vw, 70svh);
+    left: 50%;
+    top: calc(50% - 85px);
+  }
+  #scene canvas {
+    height: 96%;
+  }
+}
+@media (max-width: 650px) and (max-height: 730px) {
+  #scene {
+    width: min(103vw, 62svh);
+    top: calc(50% - 86px);
+  }
+}
+@media (max-height: 540px) and (min-width: 520px) and (orientation: landscape) {
+  #scene {
+    width: min(66vw, 116svh);
+    top: 52%;
+    left: 69%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scene * {
+    animation: none !important;
+  }
+}
+
+#scene .leftside,
+#scene .rightside {
+  transform-origin: 35px 30px;
+  animation: brace 1.5s ease-in-out infinite alternate;
+}
+#scene .leftside {
+  animation-direction: alternate-reverse;
+}
+@keyframes brace {
+  from {
+    transform: skewX(13deg);
+  }
+  to {
+    transform: skewX(-13deg);
+  }
+}
+#chapter {
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  #scene .leftside,
+  #scene .rightside {
+    animation: none;
+  }
+}
+
+#scene.resting * {
+  animation-play-state: paused;
+}
+
+@media (max-width: 410px) {
+  .festivals b {
+    font-size: clamp(17px, 5.15vw, 22px);
+  }
+  .festivals small {
+    font-size: 12px;
+  }
+  .festivals button > svg {
+    width: 50%;
+  }
+  .festivals span {
+    padding: 5% 0 5% 5%;
+  }
+}
+
+#beyond:lang(ml) {
+  font-size: clamp(23px, 7vw, 44px);
+  overflow-wrap: anywhere;
 }

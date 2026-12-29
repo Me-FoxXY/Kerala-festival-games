@@ -223,7 +223,26 @@ function render() {
   $("#skip").innerHTML = t("Skip intro", "ഒഴിവാക്കുക") + icon("arrow", 16);
   document.documentElement.lang = t("en", "ml");
   document.title = t("Kalikkalam · Kerala festival games", "കളിക്കളം · കേരളത്തിലെ ഉത്സവക്കളികൾ");
-  $("#subtitle").textContent = t("Festival games from Kerala", "കേരളത്തിന്റെ ഉത്സവക്കളികൾ");
+  $("#subtitle").textContent = t(
+    "Kerala’s festival games, all year round.",
+    "കേരളത്തിന്റെ ഉത്സവക്കളികൾ, വർഷം മുഴുവൻ.",
+  );
+  $("#beyond").textContent = t("Festival game ideas", "ഉത്സവക്കളികളുടെ ആശയങ്ങൾ");
+  for (const [i, key] of ["vishu", "pooram"].entries()) {
+    const item = guide[i + 1];
+    const title = i ? t("Kudamattom Colours", "കുടമാറ്റത്തിന്റെ നിറങ്ങൾ") : t("Vishu Morning", "വിഷുപ്പുലരി");
+    $("#" + key + " span").innerHTML =
+      "<small>" +
+      item[0][lang] +
+      " · " +
+      t("Concept", "ആശയം") +
+      "</small><b>" +
+      title +
+      "</b>" +
+      icon("arrow");
+    $("#" + key).onclick = () =>
+      show(title, "<p>" + item[1][lang] + "</p>" + item[2].map((pair) => source(...pair)).join(""));
+  }
   $("#footer-about").textContent = t("About", "പരിചയം");
   $("#home").textContent = t("All games", "എല്ലാ കളികളും");
   $("#guide").textContent = t("Festival guide", "ഉത്സവങ്ങൾ");
@@ -300,6 +319,6 @@ $("#guide").onclick = $("#research").onclick = () =>
 $("#footer-about").onclick = $("#about").onclick = () =>
   show(
     t("About Kalikkalam", "കളിക്കളം"),
-    `<p>${t("A playground for Kerala’s festival games. We’re starting with Onam, from the race on the backwaters to a courtyard full of flowers.", "കേരളത്തിലെ ഉത്സവക്കളികൾക്ക് ഒരിടം. കായലിലെ വള്ളംകളി മുതൽ മുറ്റത്തെ പൂക്കളം വരെ, ഓണത്തിലാണ് തുടക്കം.")}</p><p>${t("Play Vallam Kali and Uriyadi here or explore two upcoming games. Virtual Pookalam is live on its own site and uses its own room codes.", "വള്ളംകളിയും ഉറിയടിയും ഇവിടെ കളിക്കാം. മറ്റു രണ്ട് കളികളുടെ രൂപരേഖയും കാണാം. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
+    `<p>${t("From village sports to Onam boat races, Kalikkalam celebrates play across Kerala. Our festival guide also explores Vishu and Thrissur Pooram.", "നാട്ടുകളികൾ മുതൽ ഓണത്തിലെ വള്ളംകളി വരെ കേരളത്തിന്റെ കളികൾക്കൊരിടം. വിഷുവും തൃശ്ശൂർ പൂരവും ഉത്സവപരിചയത്തിൽ കാണാം.")}</p><p>${t("Play Vallam Kali and Uriyadi here or explore two upcoming games. Virtual Pookalam is live on its own site and uses its own room codes.", "വള്ളംകളിയും ഉറിയടിയും ഇവിടെ കളിക്കാം. മറ്റു രണ്ട് കളികളുടെ രൂപരേഖയും കാണാം. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
   );
 render();
