@@ -122,7 +122,7 @@
       race.start += clock() - paused;
       paused = null;
       close();
-      (race.challenge.kind === "rhythm" ? dial : keys[0]).focus({ preventScroll: true });
+      keys[0].focus({ preventScroll: true });
     };
     dialog(
       "pause",
@@ -141,8 +141,8 @@
       "help",
       tr("How to row", "തുഴയുന്ന വിധം"),
       tr(
-        "Letters · Press the letter in the circle as the dot crosses gold. Use your keyboard or the four keys on screen.\n\nArrows · Match each direction as quickly as you can. No need to wait for gold.\n\nRhythm · Tap Row or press Space on gold.\n\nEach rower gets three strokes in four seconds. Earn 4 m per hit, 5 m for a perfect one and a speed bonus for finishing early. Crews rotate for 12 turns.",
-        "അക്ഷരങ്ങൾ · പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ വട്ടത്തിലെ അക്ഷരം കീബോർഡിലോ സ്ക്രീനിലോ അമർത്തൂ.\n\nഅമ്പുകൾ · കാണുന്ന ദിശ ഉടൻ അമർത്തൂ. മഞ്ഞയ്ക്കായി കാത്തിരിക്കേണ്ട.\n\nതാളം · പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ തുഴയൂ അല്ലെങ്കിൽ Space അമർത്തൂ.\n\nനാല് സെക്കൻഡിൽ മൂന്ന് തവണ തുഴയാം. ഓരോ തവണയും 4 മീറ്റർ, കൃത്യമായാൽ 5. നേരത്തേ തീർത്താൽ ബോണസ്. ആകെ 12 ഊഴം.",
+        "Letters · Press the letter in the circle as the dot crosses gold. Use your keyboard or the four keys on screen.\n\nArrows · Swipe across the water, press an arrow key or tap the matching button as fast as you can.\n\nRhythm · Match the arrow as the dot crosses gold. Wrong moves cost time.\n\nEach rower gets three strokes in four seconds. Earn 4 m per hit, 5 m for a perfect one and a speed bonus for finishing early. Crews rotate for 12 turns.",
+        "അക്ഷരങ്ങൾ · പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ വട്ടത്തിലെ അക്ഷരം കീബോർഡിലോ സ്ക്രീനിലോ അമർത്തൂ.\n\nഅമ്പുകൾ · അമ്പിന്റെ ദിശയിൽ ഉടൻ സ്വൈപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ അതേ അമ്പ് അമർത്തൂ.\n\nതാളം · പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ അമ്പിന്റെ ദിശയിൽ സ്വൈപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ അതേ അമ്പ് അമർത്തൂ. തെറ്റിയാൽ സമയം നഷ്ടമാകും.\n\nനാല് സെക്കൻഡിൽ മൂന്ന് തവണ തുഴയാം. ഓരോ തവണയും 4 മീറ്റർ, കൃത്യമായാൽ 5. നേരത്തേ തീർത്താൽ ബോണസ്. ആകെ 12 ഊഴം.",
       ),
       [[tr("Got it", "ശരി"), close]],
       close,
@@ -207,6 +207,7 @@
     ArrowDown: tr("Down", "താഴെ"),
     ArrowRight: tr("Right", "വലത്"),
   };
+  const touch = matchMedia("(any-pointer: coarse)");
   function instruction() {
     switch (race.challenge.kind) {
       case "letters":
@@ -215,22 +216,23 @@
           ? tr("Press " + letter + " on gold", "മഞ്ഞയിൽ " + letter + " അമർത്തൂ")
           : tr("Turn complete", "ഊഴം കഴിഞ്ഞു");
       case "arrows":
-        return tr("Match arrows fast", "വേഗം അമ്പ് അമർത്തൂ");
+        return touch.matches
+          ? tr("Swipe or tap now", "ഉടൻ സ്വൈപ്പ് ചെയ്യൂ")
+          : tr("Match arrows fast", "വേഗം അമ്പ് അമർത്തൂ");
       default:
-        return tr("Tap Row on gold", "മഞ്ഞയിൽ തുഴയൂ");
+        return touch.matches
+          ? tr("Swipe or tap on gold", "മഞ്ഞയിൽ സ്വൈപ്പ് ചെയ്യൂ")
+          : tr("Match arrow on gold", "മഞ്ഞയിൽ അമ്പ് അമർത്തൂ");
     }
   }
   function updatePrompt(l, me) {
     const { kind, prompts, keys: options } = race.challenge;
-    const keyed = kind !== "rhythm",
-      done = l.hits === 3;
+    const done = l.hits === 3;
     const key = prompts[l.hits];
-    const label = done ? "✓" : !me ? tr("Watch", "കാണൂ") : keyed ? arrows[key] || key : tr("Row", "തുഴയൂ");
+    const label = done ? "✓" : !me ? tr("Watch", "കാണൂ") : arrows[key] || key;
     $("#controls").dataset.kind = kind;
-    $("#controls").classList.toggle("keyed", keyed);
-    show("#choices", keyed);
+    $("#game").classList.toggle("swipe", kind !== "letters" && me && !done);
     keys.forEach((button, index) => {
-      if (!keyed) return;
       const choice = options[index];
       button.dataset.key = choice;
       button.disabled = !me || done;
@@ -241,16 +243,8 @@
     });
     dial.classList.toggle("done", done);
     dial.classList.toggle("watch", !me);
-    dial.setAttribute("aria-disabled", String(!me || done || keyed));
-    dial.setAttribute(
-      "aria-label",
-      me && !done && keyed
-        ? kind === "arrows"
-          ? instruction() + " · " + directions[key]
-          : instruction()
-        : label,
-    );
-    dial.tabIndex = keyed || done || !me ? -1 : 0;
+    const cue = directions[key] ? instruction() + " · " + directions[key] : instruction();
+    dial.setAttribute("aria-label", me && !done ? cue : label);
     text("#label", label);
     target.style.transform = "rotate(" + ((R.target(race, l.hits) - R.windowSize) * 360 - 90) + "deg)";
     pips.forEach((p, j) => p.classList.toggle("on", j < l.hits));
@@ -310,7 +304,7 @@
   function stroke(stamp, key) {
     if (!race || race.done || sheet.open || !active() || !TurnChallenges.accepts(race.challenge, key)) return;
     const lane = race.lanes[team()];
-    if (lane.hits >= 3) return;
+    if (lane.hits >= 3 || R.elapsed(race, now()) < lane.ready) return;
     const btn = keys.find((b) => b.dataset.key === key);
     if (btn) {
       btn.classList.add("pressed");
@@ -326,8 +320,8 @@
       feedback(result);
     }
   }
-  for (const button of [dial, ...keys]) {
-    const play = (e) => stroke(e.timeStamp, button === dial ? "Space" : button.dataset.key);
+  for (const button of keys) {
+    const play = (e) => stroke(e.timeStamp, button.dataset.key);
     button.onpointerdown = (e) => {
       if (e.isPrimary && e.button === 0) {
         e.preventDefault();
@@ -338,15 +332,61 @@
       if (!e.detail) play(e);
     };
   }
+  // Commit as soon as a swipe crosses the threshold, not on release.
+  // A gesture belongs to one prompt even across a network update or turn change.
+  const game = $("#game");
+  let swipe;
+  game.addEventListener("pointerdown", (e) => {
+    swipe = null;
+    if (
+      !game.classList.contains("swipe") ||
+      !e.isPrimary ||
+      e.button !== 0 ||
+      e.target.closest("button") ||
+      !race ||
+      race.done
+    )
+      return;
+    swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, turn: race.turn, step: race.lanes[team()].hits };
+    game.setPointerCapture(e.pointerId);
+  });
+  function direction(e) {
+    if (!swipe || swipe.id !== e.pointerId) return;
+    const dx = e.clientX - swipe.x,
+      dy = e.clientY - swipe.y;
+    const x = Math.abs(dx),
+      y = Math.abs(dy);
+    if (Math.max(x, y) < 24 || Math.max(x, y) < 1.25 * Math.min(x, y)) return;
+    const { turn, step } = swipe;
+    swipe = null;
+    if (!race || race.turn !== turn || race.lanes[team()].hits !== step) return;
+    stroke(e.timeStamp, x > y ? (dx < 0 ? "ArrowLeft" : "ArrowRight") : dy < 0 ? "ArrowUp" : "ArrowDown");
+  }
+  game.addEventListener("pointermove", direction);
+  game.addEventListener("pointerup", direction);
+  game.addEventListener("lostpointercapture", () => {
+    swipe = null;
+  });
+  game.addEventListener("pointercancel", () => {
+    swipe = null;
+  });
   document.addEventListener("keydown", (e) => {
-    if (!race || sheet.open || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (!race || sheet.open || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.repeat) {
+      if (e.target.closest("#choices")) e.preventDefault();
+      return;
+    }
     if (e.key === "Escape") {
       if (room) $("#exit").click();
       else pause();
       return;
     }
-    const key = e.code === "Space" ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key;
-    if (key === "Space" && e.target.closest("button,a") && e.target !== dial) return;
+    // Prevent Space from activating whichever choice retained keyboard focus.
+    if (e.key === " " || e.code === "Space") {
+      if (!e.target.closest("header, a")) e.preventDefault();
+      return;
+    }
+    const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
     if (!TurnChallenges.accepts(race.challenge, key)) return;
     e.preventDefault();
     stroke(e.timeStamp, key);
@@ -382,6 +422,7 @@
     const a = (Math.max(0, elapsed) / R.lap) % 1;
     const l = race.lanes[team()],
       diff = Math.abs(R.target(race, l.hits) - a);
+    dial.classList.toggle("missed", elapsed >= 0 && elapsed < l.ready && l.missed);
     dial.classList.toggle(
       "hot",
       elapsed >= l.ready &&

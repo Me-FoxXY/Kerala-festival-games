@@ -80,7 +80,7 @@ test("a different prompt order cannot be bypassed with the old Row action", () =
   assert.equal(R.stroke(r, 0, 0, beat + R.lap, first).points, 5);
   assert.equal(r.lanes[0].metres, r.lanes[1].metres);
 });
-test("arrow prompts reward reaction speed without a beat and rhythm requires Space", () => {
+test("arrow prompts reward reaction speed without a beat and rhythm requires a timed direction", () => {
   const r = R.start(0, 19),
     t = r.start + R.duration;
   R.advance(r, t);
@@ -95,8 +95,13 @@ test("arrow prompts reward reaction speed without a beat and rhythm requires Spa
   R.advance(r, t + R.duration);
   assert.equal(r.challenge.kind, "rhythm");
   const beat = t + R.duration + R.lap * R.target(r, 0);
-  assert.equal(R.stroke(r, 0, 2, beat, a), null);
-  assert.equal(R.stroke(r, 0, 2, beat, "Space").points, 5);
+  const [direction, wrong] = r.challenge.prompts;
+  assert.equal(R.stroke(r, 0, 2, beat, "Space"), null);
+  assert.equal(R.stroke(r, 0, 2, beat, wrong).reason, "key");
+  assert.equal(R.stroke(r, 0, 2, beat + 2, direction), null);
+  assert.equal(R.stroke(r, 0, 2, beat + R.lap, direction).points, 5);
+  assert.equal(R.stroke(r, 1, 2, t + R.duration + 20, direction).reason, "timing");
+  assert.equal(R.stroke(r, 1, 2, beat, direction).points, 5);
 });
 test("all crew sizes rotate through every challenge with shared, distinct prompts", () => {
   const r = R.start(100, 788),
@@ -108,7 +113,9 @@ test("all crew sizes rotate through every challenge with shared, distinct prompt
     assert.deepEqual(r.challenge, copy.challenge);
     const { kind, keys, prompts } = r.challenge;
     types.push(kind);
-    if (kind === "rhythm") continue;
+    for (let ms = 0; ms < R.duration; ms += 50)
+      assert.equal(R.stroke(r, 0, turn, r.start + turn * R.duration + ms, "Space"), null);
+    assert.equal(r.lanes[0].metres, 0);
     assert.equal(new Set(keys).size, 4);
     assert.equal(new Set(prompts).size, 3);
     for (const k of prompts) assert.ok(keys.includes(k));

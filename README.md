@@ -24,10 +24,10 @@ The room server stores temporary matches in memory. There are no player accounts
 Choose **Race solo** to race the computer as Red. Both solo and team races cycle through three challenges. Each four-second turn gives you three strokes.
 
 - **Letters** — Press the letter shown in the circle when the white dot crosses gold. Type it or tap one of the four on-screen keys.
-- **Arrows** — Match the direction immediately using the arrow keys or the on-screen buttons. There is no timing arc.
-- **Rhythm** — Tap **Row** or press **Space** as the dot crosses gold.
+- **Arrows** — Match the direction immediately by swiping on the water, using the arrow keys or tapping the on-screen buttons. There is no timing arc.
+- **Rhythm** — Match the arrow as the dot crosses gold. Swipe, tap the matching button or use an arrow key.
 
-A hit earns 4 metres. Hit the centre of the arc or match an arrow within 600 ms for 5 metres. Finishing all three early adds a metre for every 350 ms left. A miss costs time and keeps the same prompt. The longer distance after 12 turns wins. Escape pauses solo play. A live race keeps going when a player leaves the tab.
+A hit earns 4 metres. Hit the centre of the arc or match an arrow within 600 ms for 5 metres. Finishing all three early adds a metre for every 350 ms left. A wrong input or missed beat blocks further attempts for 340 ms and keeps the same prompt. Space cannot score. The longer distance after 12 turns wins. Escape pauses solo play. A live race keeps going when a player leaves the tab.
 
 ### Host a team race
 

@@ -3,7 +3,6 @@
 globalThis.TurnChallenges = (() => {
   const directions = ["ArrowLeft", "ArrowUp", "ArrowDown", "ArrowRight"];
   function create(kind, random = Math.random) {
-    if (kind === "rhythm") return { kind, keys: [], prompts: ["Space", "Space", "Space"] };
     function sample(pool, n) {
       const bag = [...pool];
       return Array.from({ length: n }, () => bag.splice(Math.floor(random() * bag.length), 1)[0]);
@@ -12,7 +11,7 @@ globalThis.TurnChallenges = (() => {
     return { kind, keys, prompts: sample(keys, 3) };
   }
   function accepts(challenge, key) {
-    return challenge.kind === "rhythm" ? key === "Space" : challenge.keys.includes(key);
+    return challenge.keys.includes(key);
   }
   function matches(challenge, step, key) {
     return accepts(challenge, key) && challenge.prompts[step] === key;

@@ -68,9 +68,9 @@
           <div class="score"><i></i><span data-ml="നീല">Blue</span><b id="blue">0 m</b></div>
         </div>
         <div id="countdown"></div>
-        <div id="controls">
+        <div id="controls" class="keyed">
           <div id="info"><strong id="who" role="status"></strong><span id="hint"></span></div>
-          <button id="row" type="button" aria-label="Row" data-label="തുഴയൂ">
+          <div id="row" role="status">
             <svg viewBox="0 0 160 160" aria-hidden="true">
               <circle cx="80" cy="80" r="68" stroke="#ffffff36" stroke-width="12" />
               <circle
@@ -85,10 +85,10 @@
               />
               <g id="hand"><circle cx="80" cy="12" r="10" fill="#fff" stroke="#083938" stroke-width="3" /></g>
             </svg>
-            <span aria-live="polite" id="label" data-ml="തുഴയൂ">Row</span
-            ><span id="pips"><i></i><i></i><i></i></span>
-          </button>
-          <div id="choices" role="group" aria-label="Stroke keys" data-label="തുഴയാനുള്ള കീകൾ" hidden>
+            <span id="label"></span>
+            <span id="pips"><i></i><i></i><i></i></span>
+          </div>
+          <div id="choices" role="group" aria-label="Stroke keys" data-label="തുഴയാനുള്ള കീകൾ">
             <button type="button"></button><button type="button"></button> <button type="button"></button
             ><button type="button"></button>
           </div>

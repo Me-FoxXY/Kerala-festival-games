@@ -29,7 +29,7 @@ globalThis.Rowing = (() => {
     lap = 1320,
     windowSize = 0.118;
   function lane() {
-    return { metres: 0, hits: 0, ready: 0, shown: 0, bonus: 0, strokes: 0, perfect: 0 };
+    return { metres: 0, hits: 0, ready: 0, missed: false, shown: 0, bonus: 0, strokes: 0, perfect: 0 };
   }
   function start(now, seed = Math.floor(Math.random() * 1000)) {
     return {
@@ -63,6 +63,7 @@ globalThis.Rowing = (() => {
     for (const l of r.lanes) {
       l.hits = 0;
       l.ready = l.shown = 0;
+      l.missed = false;
       l.bonus = 0;
     }
     return true;
@@ -81,7 +82,10 @@ globalThis.Rowing = (() => {
       !C.accepts(r.challenge, key)
     )
       return null;
+    // A failed attempt locks the entire remaining gold window, even
+    // if all four buttons are pressed together.
     l.ready = t + 340;
+    l.missed = true;
     if (!C.matches(r.challenge, l.hits, key)) return { points: 0, perfect: false, reason: "key" };
     let perfect;
     if (r.challenge.kind === "arrows") {
@@ -93,6 +97,7 @@ globalThis.Rowing = (() => {
       if (error > windowSize) return { points: 0, perfect: false, reason: "timing" };
       perfect = error < 0.056;
     }
+    l.missed = false;
     l.shown = t;
     l.strokes++;
     l.hits++;

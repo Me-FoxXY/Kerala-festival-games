@@ -32,7 +32,7 @@ The [playable prototype](uriyadi.html) starts with a swinging pot in a courtyard
 
 ### 2. Vallam Kali · the whole boat catches the stroke
 
-The [Vallam Kali prototype](vallam.html) rotates through timed letter matches, quick arrow reactions and classic rhythm rounds. Players can use touch, mouse or keyboard. The side view shows both crews, moving paddles, wakes, reflections and distance markers. The computer plays by the same rules in solo mode.
+The [Vallam Kali prototype](vallam.html) rotates through timed letter matches, quick arrow reactions and timed direction matches. Players can tap, swipe a direction, click or use the keyboard. The side view shows both crews, moving paddles, wakes, reflections and distance markers. The computer plays by the same rules in solo mode.
 
 - Two crews race for 12 four-second turns. Both active rowers get identical targets. Three quick strokes earn a speed bonus. Everyone sees both distances and the next rower in their crew.
 - For 1v1, 2v2 and 3v3 rooms, the server rotates the active pair, checks the prompt, stroke number and timing, then publishes results. The host can take everyone back to the same room. Test real phone latency and mobile reconnection before internet launch.
