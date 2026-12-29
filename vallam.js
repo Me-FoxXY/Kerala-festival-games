@@ -19,6 +19,60 @@
     document.querySelectorAll("[data-ml]").forEach((e) => (e.textContent = e.dataset.ml));
     document.querySelectorAll("[data-label]").forEach((e) => e.setAttribute("aria-label", e.dataset.label));
   }
+  // Decorative motion is independent of race timing and pauses in rooms.
+  const garden = $(".garden");
+  const blades = Array.from({ length: 16 }, (_, i) => {
+    const f = i / 16;
+    return `<g transform="translate(${9 + 145 * f + 115 * f * f} ${236 - 376 * f + 151 * f * f}) rotate(${-67 + f * 54}) scale(${1.15 - f * 0.72})"><path d="M0 0Q54 -63 133 -72Q53 -44 0 0M0 0Q76 19 112 100Q71 45 0 0"/></g>`;
+  }).join("");
+  const palm = `<svg viewBox="0 0 300 240"><path d="M6 241 Q82 46 276 10 Q79 57 10 243Z"/>${blades}</svg>`;
+  garden.innerHTML = palm + palm;
+  for (let i = 0; i < 13; i++) {
+    const piece = document.createElement("i");
+    piece.style.cssText = `--x:${(3 + i * 38) % 98}%;--duration:${18 + ((i * 7) % 13)}s;--delay:-${(i * 11) % 23}s;--size:${10 + (i % 4) * 3}px`;
+    garden.append(piece);
+  }
+  const motion = $("#motion");
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  function leaves(off) {
+    garden.classList.toggle("still", off);
+    motion.setAttribute(
+      "aria-label",
+      off ? tr("Resume falling leaves", "ഇലകൾ ചലിപ്പിക്കുക") : tr("Pause falling leaves", "ഇലകൾ നിർത്തുക"),
+    );
+    motion.querySelector("path").setAttribute("d", off ? "M7 4l12 8-12 8Z" : "M7 5h3v14H7zM14 5h3v14h-3z");
+  }
+  leaves(preference.matches || read("leaves") === "off");
+  preference.addEventListener("change", () => leaves(preference.matches));
+  motion.onclick = () => {
+    const off = !garden.classList.contains("still");
+    leaves(off);
+    save("leaves", off ? "off" : "on");
+  };
+  // A small racing pennant, polished wooden hull and oars for each crew.
+  document.querySelectorAll(".pair label").forEach((el) =>
+    el.insertAdjacentHTML(
+      "afterbegin",
+      `<svg class="boat" aria-hidden="true" viewBox="0 0 125 58">
+  <path d="M25 38V4" stroke="#895526" stroke-width="2"/><path fill="currentColor" d="M26 5Q35 2 41 6T57 7L50 13L56 20Q43 23 38 19T26 19Z"/>
+  <circle cx="25" cy="3" r="2.4" fill="#d8a33d"/>
+  <path fill="#513022" d="M6 15Q20 42 118 30Q104 46 42 43Q16 41 6 15"/>
+  <path d="M8 20Q34 45 112 33" fill="none" stroke="#ffbe51" stroke-width="2"/>
+  <path d="M42 42Q52 24 101 32L110 30Q61 40 42 42" fill="currentColor"/>
+  <path d="M46 27L34 45M60 28L48 46M74 28L62 46M88 27L76 45M102 26L90 44" stroke="#aa6426" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M19 47Q24 45 41 47T85 46L118 46M46 52H84" fill="none" stroke="#608e83" opacity=".7" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ),
+  );
+  let soloTeam = Number(read("soloCrew") === "1");
+  const crews = document.querySelectorAll('[name="crew"]');
+  crews[soloTeam].checked = true;
+  crews.forEach(
+    (radio, i) =>
+      (radio.onchange = () => {
+        soloTeam = i;
+        save("soloCrew", String(i));
+      }),
+  );
   const names = [tr("Red", "ചുവപ്പ്"), tr("Blue", "നീല")];
   const sheet = $("#sheet"),
     dial = $("#row"),
@@ -46,7 +100,7 @@
     latest = -1,
     retry,
     attempts = 0;
-  const team = () => room?.members.find((p) => p.id === seat.id)?.team ?? 0;
+  const team = () => room?.members.find((p) => p.id === seat.id)?.team ?? soloTeam;
   const members = () => room?.members.filter((p) => p.team === team()) || [];
   const active = () => !room || members()[race.turn % members().length]?.id === seat.id;
   const mine = () => room?.host === seat?.id;
@@ -62,7 +116,10 @@
     text("#title", title);
     text("#body", body);
     text("#error", "");
-    show("#entry", id === "entry");
+    sheet.dataset.page = id;
+    text("#notice", "");
+    show("#summary", id === "finish");
+    text("#overline", id === "lobby" ? tr("Room code", "റൂം കോഡ്") : tr("Vallam Kali", "വള്ളംകളി"));
     show("#roster", id === "lobby");
     $("#buttons").replaceChildren(
       ...buttons.map(([label, fn, off], i) => {
@@ -70,7 +127,7 @@
         b.textContent = label;
         b.onclick = fn;
         b.disabled = !!off;
-        if (!i && id !== "entry") b.className = "gold";
+        if (!i) b.className = "gold";
         return b;
       }),
     );
@@ -84,9 +141,9 @@
     show("#menu", !race);
     show("#game", !!race);
     show("#pause", race && !room);
-    show("#help", !race);
+    show("header", !!race);
     show("#exit", race && room);
-    show("#home", !race);
+    $("#lake").classList.toggle("racing", !!race);
   }
   function home() {
     clearTimeout(retry);
@@ -136,17 +193,46 @@
       resume,
     );
   }
-  $("#help").onclick = () =>
-    dialog(
-      "help",
-      tr("How to row", "തുഴയുന്ന വിധം"),
-      tr(
-        "Letters · Press the letter in the circle as the dot crosses gold. Use your keyboard or the four keys on screen.\n\nArrows · Swipe across the water, press an arrow key or tap the matching button as fast as you can.\n\nRhythm · Match the arrow as the dot crosses gold. Wrong moves cost time.\n\nEach rower gets three strokes in four seconds. Earn 4 m per hit, 5 m for a perfect one and a speed bonus for finishing early. Crews rotate for 12 turns.",
-        "അക്ഷരങ്ങൾ · പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ വട്ടത്തിലെ അക്ഷരം കീബോർഡിലോ സ്ക്രീനിലോ അമർത്തൂ.\n\nഅമ്പുകൾ · അമ്പിന്റെ ദിശയിൽ ഉടൻ സ്വൈപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ അതേ അമ്പ് അമർത്തൂ.\n\nതാളം · പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ അമ്പിന്റെ ദിശയിൽ സ്വൈപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ അതേ അമ്പ് അമർത്തൂ. തെറ്റിയാൽ സമയം നഷ്ടമാകും.\n\nനാല് സെക്കൻഡിൽ മൂന്ന് തവണ തുഴയാം. ഓരോ തവണയും 4 മീറ്റർ, കൃത്യമായാൽ 5. നേരത്തേ തീർത്താൽ ബോണസ്. ആകെ 12 ഊഴം.",
-      ),
-      [[tr("Got it", "ശരി"), close]],
-      close,
+  $("#help").onclick = () => {
+    dialog("help", tr("How to row", "തുഴയുന്ന വിധം"), "", [[tr("Got it", "ശരി"), close]], close);
+    const steps = [
+      [
+        "K",
+        tr("Letters", "അക്ഷരങ്ങൾ"),
+        tr(
+          "Press the letter shown when the dot reaches gold. Use your keyboard or tap the matching key.",
+          "പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ കാണുന്ന അക്ഷരം കീബോർഡിലോ സ്ക്രീനിലോ അമർത്തൂ.",
+        ),
+      ],
+      [
+        "↑",
+        tr("Quick arrows", "അമ്പുകൾ"),
+        tr(
+          "Match the arrow right away. Swipe across the water, tap a button or use the arrow keys.",
+          "അമ്പിന്റെ ദിശയിൽ ഉടൻ സ്വൈപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ അതേ അമ്പ് അമർത്തൂ.",
+        ),
+      ],
+      [
+        "◷",
+        tr("Rhythm", "താളം"),
+        tr(
+          "Match the direction as the dot crosses gold. A miss costs time.",
+          "പുള്ളി മഞ്ഞയിൽ എത്തുമ്പോൾ അമ്പിന്റെ ദിശയിൽ സ്വൈപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ അതേ അമ്പ് അമർത്തൂ.",
+        ),
+      ],
+    ];
+    for (const [glyph, name, description] of steps) {
+      const item = document.createElement("div");
+      item.innerHTML = `<i>${glyph}</i><strong>${name}</strong><span>${description}</span>`;
+      $("#body").append(item);
+    }
+    const rules = document.createElement("p");
+    rules.textContent = tr(
+      "Take three strokes in four seconds. Each hit earns 4 m, a perfect one 5 m. Finish early for a bonus. Crews rotate for 12 turns.",
+      "നാല് സെക്കൻഡിൽ മൂന്ന് തവണ തുഴയാം. ഓരോ തവണയും 4 മീറ്റർ, കൃത്യമായാൽ 5. നേരത്തേ തീർത്താൽ ബോണസ്. ആകെ 12 ഊഴം.",
     );
+    $("#body").append(rules);
+  };
   $("#solo").onclick = start;
   $("#pause").onclick = pause;
   $("#exit").onclick = () =>
@@ -171,21 +257,15 @@
         : won
           ? tr("Victory!", "വിജയം!")
           : names[1 - i] + tr(" wins", " ജയിച്ചു");
-    const details =
-      names[0] +
-      "  " +
-      metre(a.metres) +
-      "   ·   " +
-      names[1] +
-      "  " +
-      metre(b.metres) +
-      "\n" +
-      names[i] +
-      " · " +
-      us.strokes +
-      tr(us.strokes === 1 ? " stroke · " : " strokes · ", " തുഴ · ") +
-      us.perfect +
-      tr(" perfect", " കൃത്യം");
+    const details = us.strokes + tr(" strokes", " തുഴ") + "   ·   " + us.perfect + tr(" perfect", " കൃത്യം");
+    $("#summary").replaceChildren(
+      ...race.lanes.map((lane, crew) => {
+        const box = document.createElement("div");
+        box.classList.toggle("winner", lane.metres > race.lanes[1 - crew].metres);
+        box.innerHTML = `<span>${names[crew]}${crew === i ? tr(" · You", " · നിങ്ങൾ") : ""}</span><b>${metre(lane.metres)}</b>`;
+        return box;
+      }),
+    );
     const buttons = !room
       ? [
           [again, start],
@@ -290,7 +370,7 @@
             : tr("Offline", "ഓഫ്‌ലൈൻ"),
     );
     if (newTurn) {
-      text("#gain", room ? names[i] : tr("You · Red", "നിങ്ങൾ · ചുവപ്പ്"));
+      text("#gain", room ? names[i] : tr("You · ", "നിങ്ങൾ · ") + names[i]);
       text(
         "#next",
         list.length > 1 && race.turn < R.turns - 1
@@ -314,7 +394,7 @@
       send({ type: "stroke", turn: race.turn, step: lane.hits, key });
       return;
     }
-    const result = R.stroke(race, 0, race.turn, stamp > 0 && stamp <= clock() ? stamp : now(), key);
+    const result = R.stroke(race, soloTeam, race.turn, stamp > 0 && stamp <= clock() ? stamp : now(), key);
     if (result) {
       update();
       feedback(result);
@@ -406,15 +486,16 @@
         bot = R.opponent(race);
         update();
       }
+      const opponent = 1 - soloTeam;
       while (bot.length && bot[0] <= R.elapsed(race, t)) {
         R.stroke(
           race,
-          1,
+          opponent,
           race.turn,
           race.start + race.turn * R.duration + bot.shift(),
-          race.challenge.prompts[race.lanes[1].hits],
+          race.challenge.prompts[race.lanes[opponent].hits],
         );
-        text("#blue", metre(race.lanes[1].metres));
+        text(opponent ? "#blue" : "#red", metre(race.lanes[opponent].metres));
       }
     }
     const elapsed = R.elapsed(race, t);
@@ -435,8 +516,8 @@
   }
   function loop(ms) {
     requestAnimationFrame(loop);
-    if (sheet.open && page !== "exit") return;
-    if (race && !race.done) simulate();
+    if (!race || (sheet.open && page !== "exit")) return;
+    if (!race.done) simulate();
     art.frame(ms, race?.lanes);
   }
   const errors = {
@@ -447,29 +528,50 @@
     name: tr("Enter your name.", "പേര് നൽകുക."),
     offline: tr("Room server unavailable. Solo still works.", "റൂം ലഭ്യമല്ല. ഒറ്റയ്ക്ക് കളിക്കാം."),
   };
+  const modes = [$("#single"), $("#teams"), $("#join-mode")];
+  let mode = 0;
+  $("#name").value = read("player") || "";
+
+  function selectMode(index) {
+    mode = index;
+    modes.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    show("#single-panel", !mode);
+    show("#entry", !!mode);
+    show("#room-field", mode === 2);
+    show("#create", mode === 1);
+    show("#join", mode === 2);
+    $("#code").disabled = mode !== 2;
+    text(
+      "#room-tip",
+      mode === 2
+        ? tr("Use the five characters shared by your host.", "ലഭിച്ച അഞ്ചക്ഷര കോഡ് നൽകൂ.")
+        : tr("Share your room code with up to five friends.", "അഞ്ച് സുഹൃത്തുക്കൾ വരെ കോഡ് നൽകി ചേരാം."),
+    );
+    $("#name").placeholder = mode === 2 ? tr("Name", "പേര്") : tr("Enter your name", "പേര് നൽകുക");
+    text("#error", "");
+    text("#format", mode ? tr("2–6 players", "2–6 പേർ") : tr("Against the computer", "കമ്പ്യൂട്ടറിനെതിരെ"));
+  }
+  modes.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        if (socket) home();
+        selectMode(i);
+      }),
+  );
   function entry() {
     home();
-    dialog(
-      "entry",
-      tr("Team race", "ടീം മത്സരം"),
-      tr(
-        "Create a room or enter a shared code. Up to three rowers per crew.",
-        "റൂം തുടങ്ങാം അല്ലെങ്കിൽ കോഡ് നൽകി ചേരാം. ടീമിൽ മൂന്ന് പേർ വരെ.",
-      ),
-      [[back, home]],
-      home,
-    );
-    $("#name").value = read("player") || "";
+    selectMode(mode || 2);
   }
-  $("#teams").onclick = entry;
   function enter(type) {
     const name = $("#name").value.trim(),
       key = $("#code").value.toUpperCase().trim();
     if (!name) {
+      $("#name").focus();
       text("#error", errors.name);
       return;
     }
     if (type === "join" && !/^[A-Z2-9]{5}$/.test(key)) {
+      $("#code").focus();
       text("#error", tr("Enter the five-character room code.", "അഞ്ചക്ഷര കോഡ് നൽകുക."));
       return;
     }
@@ -479,9 +581,9 @@
   $("#entry").noValidate = true;
   $("#entry").onsubmit = (e) => {
     e.preventDefault();
-    enter("join");
+    enter(mode === 2 ? "join" : "create");
   };
-  $("#create").onclick = () => enter("create");
+  $("#entry").oninput = () => text("#error", "");
   $("#switch").onclick = () => send({ type: "switch" });
   $("#copy").onclick = async () => {
     const key = room.key;
@@ -507,7 +609,7 @@
         ]
       : [[leave, home]];
     dialog("lobby", room.key, prompt, controls, null);
-    if (aborted) text("#error", tr("A rower left. Race cancelled.", "ഒരാൾ പോയതിനാൽ മത്സരം നിർത്തി."));
+    if (aborted) text("#notice", tr("A rower left. Race cancelled.", "ഒരാൾ പോയതിനാൽ മത്സരം നിർത്തി."));
     text("#copy", tr("Copy room code", "കോഡ് പകർത്താം"));
     $("#switch").disabled = crews[1 - team()].length >= 3;
     $("#crews").replaceChildren(
@@ -529,6 +631,12 @@
           if (m.id === seat.id) row.className = "mine";
           box.append(row);
         });
+        for (let n = crew.length; n < 3; n++) {
+          const free = document.createElement("span");
+          free.className = "empty";
+          free.textContent = tr("Open seat", "ഒഴിവുണ്ട്");
+          box.append(free);
+        }
         return box;
       }),
     );
@@ -552,7 +660,7 @@
     const ws = (socket = new WebSocket(
       (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/race",
     ));
-    text("#error", tr("Connecting…", "ബന്ധിപ്പിക്കുന്നു…"));
+    text(sheet.open ? "#notice" : "#error", tr("Connecting…", "ബന്ധിപ്പിക്കുന്നു…"));
     ws.onopen = () => {
       if (socket !== ws) return;
       delay = Infinity;
@@ -575,7 +683,7 @@
         if (!seat || (msg.type === "resume" && page === "reconnect")) {
           entry();
         }
-        text("#error", errors[data.error] || errors.offline);
+        text(sheet.open ? "#notice" : "#error", errors[data.error] || errors.offline);
         return;
       }
       if (data.type === "seat") {
@@ -612,6 +720,7 @@
       }
     };
   }
+  $("#teams").disabled = $("#join-mode").disabled = true;
   const photo = $("#shore");
   photo
     .decode()
@@ -623,10 +732,10 @@
       );
       window.addEventListener("resize", () => {
         art.resize();
-        art.frame(clock(), race?.lanes);
+        if (race) art.frame(clock(), race.lanes);
       });
-      $("#solo").disabled = $("#teams").disabled = false;
-      art.frame(clock());
+      $("#solo").disabled = $("#teams").disabled = $("#join-mode").disabled = false;
+      selectMode(0);
       requestAnimationFrame(loop);
       const saved = read("seat", "sessionStorage");
       if (saved) {

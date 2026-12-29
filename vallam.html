@@ -3,12 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#053633" />
+    <meta name="theme-color" content="#fff9ed" />
     <title>Vallam Kali · Kalikkalam</title>
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="preload" href="assets/backwaters.webp" as="image" />
+    <link rel="preload" href="assets/vallam-race.webp" as="image" />
     <link rel="stylesheet" href="vallam.css" />
-    <link rel="stylesheet" href="game.css" />
     <script defer src="challenges.js"></script>
     <script defer src="rowing.js"></script>
     <script defer src="vallam-art.js"></script>
@@ -17,47 +16,126 @@
   </head>
   <body>
     <main id="lake">
-      <img id="shore" src="assets/backwaters.webp" alt="" fetchpriority="high" />
+      <img id="shore" src="assets/backwaters.webp" alt="" fetchpriority="low" />
       <canvas aria-hidden="true"></canvas>
-      <header>
-        <a class="glass" id="home" href="index.html#games" aria-label="Games" data-label="കളികൾ"
-          ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg
-          ><span data-ml="കളികൾ">Games</span></a
-        >
-        <button id="help" class="glass" aria-label="How to play" data-label="കളിക്കുന്ന വിധം">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14M12 17h.01" />
-          </svg>
+      <section id="menu">
+        <div class="garden" aria-hidden="true"></div>
+        <nav>
+          <a id="home" href="index.html#games" aria-label="Back to Kalikkalam" data-label="കളിക്കളത്തിലേക്ക്">
+            <svg viewBox="0 0 52 46" class="crest" aria-hidden="true">
+              <circle cx="28" cy="18" r="14" fill="#f4ab36" />
+              <path d="M3 10Q13 33 48 21Q12 44 3 10Z" fill="#184b3d" />
+              <path
+                d="M9 33q5-4 10 0t10 0t10 0t10 0M14 40q5-4 10 0t10 0t10 0"
+                stroke="#197060"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path d="M8 18V2l11 4-10 3" fill="#b94921" stroke="#b94921" stroke-width="1.6" /></svg
+            ><span data-ml="കളിക്കളം">Kalikkalam</span>
+          </a>
+          <div class="tools">
+            <button id="motion" aria-label="Pause falling leaves" data-label="ഇലകൾ നിർത്തുക">
+              <svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
+            </button>
+            <button id="help" aria-label="How to play" data-label="കളിക്കുന്ന വിധം">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14M12 17h.01" /></svg
+              ><span data-ml="കളിക്കുന്ന വിധം">How to play</span>
+            </button>
+          </div>
+        </nav>
+        <div class="landing">
+          <figure>
+            <img src="assets/vallam-race.webp" alt="" width="1448" height="1086" fetchpriority="high" />
+          </figure>
+          <section class="setup" aria-labelledby="race-name">
+            <div class="kicker">
+              <svg viewBox="0 0 24 24">
+                <path d="M2 8q2.5-3 5 0t5 0t5 0t5 0M2 13q2.5-3 5 0t5 0t5 0t5 0M2 18q2.5-3 5 0t5 0t5 0t5 0" />
+              </svg>
+              <span data-ml="ഓണം · ചുണ്ടൻ വള്ളം">Onam · Snake boat race</span>
+            </div>
+            <h1 id="race-name" data-ml="വള്ളംകളി">Vallam <em>Kali</em></h1>
+            <p data-ml="താളത്തിൽ തുഴയൂ. നിങ്ങളുടെ ടീമിനെ വിജയത്തിലെത്തിക്കൂ.">
+              Find the rhythm. Row your crew to victory.
+            </p>
+            <div class="modes" role="group" aria-label="Race mode" data-label="മത്സര രീതി">
+              <button id="single" aria-pressed="true" data-ml="ഒറ്റയ്ക്ക്">Solo</button>
+              <button id="teams" aria-pressed="false" data-ml="റൂം തുടങ്ങാം">Create room</button>
+              <button id="join-mode" aria-pressed="false" data-ml="ചേരാം">Join room</button>
+            </div>
+            <div id="single-panel">
+              <fieldset>
+                <legend data-ml="ടീം തിരഞ്ഞെടുക്കൂ">Choose your crew</legend>
+                <div class="pair">
+                  <label
+                    ><input type="radio" name="crew" value="0" checked /><span data-ml="ചുവപ്പ്"
+                      >Red crew</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="crew" value="1" /><span data-ml="നീല">Blue crew</span></label
+                  >
+                </div>
+              </fieldset>
+              <button class="gold go" id="solo" disabled>
+                <span data-ml="മത്സരം തുടങ്ങാം">Start race</span>
+              </button>
+            </div>
+            <form id="entry" hidden>
+              <div class="fields">
+                <label
+                  ><span data-ml="പേര്">Your name</span>
+                  <input
+                    id="name"
+                    aria-describedby="room-tip error"
+                    maxlength="20"
+                    autocomplete="nickname"
+                    required
+                    placeholder="Enter your name"
+                  />
+                </label>
+                <label id="room-field"
+                  ><span data-ml="റൂം കോഡ്">Room code</span>
+                  <input
+                    id="code"
+                    aria-describedby="room-tip error"
+                    maxlength="5"
+                    autocapitalize="characters"
+                    autocomplete="off"
+                    placeholder="ABCDE"
+                    spellcheck="false"
+                  />
+                </label>
+              </div>
+              <div id="room-tip"></div>
+              <div id="error" role="alert"></div>
+              <button id="create" class="gold go" type="submit" data-ml="റൂം തുടങ്ങാം">Create room</button>
+              <button id="join" class="gold go" type="submit" data-ml="റൂമിൽ ചേരാം" hidden>Join room</button>
+            </form>
+            <div class="facts">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="14" r="8" />
+                <path d="M10 2h4m-2 1v3m6 2 2-2m-8 8 3-4" />
+              </svg>
+              <span data-ml="12 ഊഴം">12 turns</span>
+              <i></i><span id="format" data-ml="കമ്പ്യൂട്ടറിനെതിരെ">Against the computer</span>
+            </div>
+          </section>
+        </div>
+        <footer><span data-ml="നിർമ്മിച്ചത്">Created by</span> <b>Me-FoxXY</b></footer>
+      </section>
+      <header hidden>
+        <button id="pause" hidden aria-label="Pause" data-label="ഇടവേള">
+          <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 6v12m8-12v12" /></svg>
         </button>
-        <button id="pause" class="glass" hidden aria-label="Pause" data-label="ഇടവേള">
-          <svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12m8-12v12" /></svg>
-        </button>
-        <button id="exit" class="glass" hidden aria-label="Leave race" data-label="പുറത്ത് കടക്കുക">
+        <button id="exit" hidden aria-label="Leave race" data-label="പുറത്ത് കടക്കുക">
           <svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" /></svg>
         </button>
       </header>
-      <section id="menu">
-        <div class="small">
-          <img src="assets/mark.svg" alt="" width="22" height="22" /><span data-ml="ഓണം · ചുണ്ടൻ വള്ളം"
-            >Onam · Snake boat race</span
-          >
-        </div>
-        <h1 data-ml="വള്ളംകളി">Vallam Kali</h1>
-        <p data-ml="അക്ഷരവും അമ്പും നോക്കി താളത്തിൽ തുഴയൂ.">Match letters, follow arrows and row to the beat.</p>
-        <div class="actions">
-          <button class="gold" id="solo" disabled>
-            <svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor" /></svg
-            ><span data-ml="ഒറ്റയ്ക്ക്">Race solo</span>
-          </button>
-          <button id="teams" class="glass" disabled>
-            <svg viewBox="0 0 24 24">
-              <circle cx="9" cy="8" r="3.5" />
-              <path d="M2 20v-2q0-5 7-5t7 5v2M16 5q6 3 0 6m2 3q4 1 4 6" /></svg
-            ><span data-ml="ടീം മത്സരം">Team race</span>
-          </button>
-        </div>
-      </section>
       <section id="game" hidden>
         <div id="board" class="glass">
           <div class="score"><i></i><span data-ml="ചുവപ്പ്">Red</span><b id="red">0 m</b></div>
@@ -96,40 +174,23 @@
         </div>
       </section>
     </main>
-    <dialog id="sheet">
+    <dialog id="sheet" aria-labelledby="title">
       <div id="paper">
         <div class="small">
-          <img src="assets/mark.svg" width="24" height="24" alt="" />
+          <svg viewBox="0 0 24 24">
+            <path d="M2 8q2.5-3 5 0t5 0t5 0t5 0M2 13q2.5-3 5 0t5 0t5 0t5 0M2 18q2.5-3 5 0t5 0t5 0t5 0" />
+          </svg>
           <span id="overline" data-ml="വള്ളംകളി">Vallam Kali</span>
         </div>
         <h2 id="title"></h2>
         <div id="body"></div>
-        <form id="entry" hidden>
-          <label
-            ><span data-ml="പേര്">Your name</span
-            ><input id="name" maxlength="20" required autocomplete="nickname" enterkeyhint="next"
-          /></label>
-          <label
-            ><span data-ml="റൂം കോഡ്">Room code</span
-            ><input
-              id="code"
-              maxlength="5"
-              autocapitalize="characters"
-              autocomplete="off"
-              placeholder="ABCDE"
-              spellcheck="false"
-          /></label>
-          <div class="actions">
-            <button id="create" class="gold" type="button" data-ml="റൂം തുടങ്ങാം">Create room</button
-            ><button id="join" type="submit" data-ml="ചേരാം">Join room</button>
-          </div>
-        </form>
+        <div id="summary" hidden></div>
         <div id="roster" hidden>
           <button id="copy"></button>
           <div id="crews"></div>
           <button id="switch" data-ml="ടീം മാറാം">Switch crew</button>
         </div>
-        <div id="error" role="alert"></div>
+        <div id="notice" role="alert"></div>
         <div id="buttons"></div>
       </div>
     </dialog>

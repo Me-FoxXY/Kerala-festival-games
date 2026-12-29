@@ -19,9 +19,9 @@ The room server stores temporary matches in memory. There are no player accounts
 
 ## Race in Vallam Kali
 
-[Desktop preview](previews/vallam.jpg) · [Phone preview](previews/vallam-mobile.jpg)
+[Lobby](previews/vallam-lobby.jpg) · [Mobile lobby](previews/vallam-lobby-mobile.jpg) · [Race](previews/vallam.jpg) · [Mobile race](previews/vallam-mobile.jpg)
 
-Choose **Race solo** to race the computer as Red. Both solo and team races cycle through three challenges. Each four-second turn gives you three strokes.
+Choose **Solo**, pick Red or Blue and select **Start race**. The computer takes the other boat. Your crew choice is remembered on this device. Both solo and team races cycle through three challenges. Each four-second turn gives you three strokes.
 
 - **Letters** — Press the letter shown in the circle when the white dot crosses gold. Type it or tap one of the four on-screen keys.
 - **Arrows** — Match the direction immediately by swiping on the water, using the arrow keys or tapping the on-screen buttons. There is no timing arc.
@@ -33,7 +33,7 @@ A hit earns 4 metres. Hit the centre of the arc or match an arrow within 600 ms 
 
 Use Node.js 20 or later. Run `npm ci` once and `npm start` to serve the hub and WebSocket rooms at [localhost](http://127.0.0.1:5200/). Run `npm test` to check crew rotation, input validation and scoring.
 
-1. Choose **Team race**, enter a name and select **Create room**. Share the five-character code. Friends open the same server, enter their name and the code and select **Join room**.
+1. Choose **Create room**, enter your name and share the five-character code. Friends choose **Join room** on the same server and enter their name and the code.
 2. Seats alternate between Red and Blue. Use **Switch crew** to change sides in the lobby. The host can start with equal crews of one, two or three. The star on the scoreboard identifies your crew.
 3. The first rowers compete together, then the second pair, then the third. Everyone sees the same race. In 3v3 each rower takes four turns. The host can return everyone to the room for a rematch.
 
@@ -71,5 +71,5 @@ Use Node.js 20 or later. Run `npm ci` once, then run `npm run build` after editi
 - `vallam.html`, `vallam.css` and `vallam.js` provide the racing screen and room controls. `scenes/regatta.js` animates the boats, crews and spray. `scenes/lake.js` shades water and reflections over the original AI-generated `assets/backwaters.webp` landscape. `vallam-art.js` supplies the Canvas fallback.
 - `challenges.js` generates reusable letter, direction and rhythm prompts. Both crews receive the same prompts in order and each crew progresses independently. The server checks the active seat, turn, stroke index, input and timing.
 - `rowing.js` shares timing and scoring between the game and `server.mjs`. The reusable `crews.mjs` holds team membership, turn rotation and reconnection.
-- The flower mark is an original SVG. The opening uses DM Sans and Noto Sans Malayalam. Font licences are in `assets`. The game menus share the typography and controls defined in `game.css`.
+- The flower mark is an original SVG. The opening uses DM Sans and Noto Sans Malayalam. Font licences are in `assets`. Uriyadi uses the shared game styles in `game.css`. Vallam Kali uses its own layout in `vallam.css`, with Fraunces, DM Sans, Noto Sans Malayalam and the original AI-generated boat race illustration in `assets/vallam-race.webp`.
 - Research links accompany each idea. No source photographs, recordings or song transcriptions are included.
