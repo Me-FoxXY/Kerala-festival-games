@@ -43,23 +43,26 @@ Tap the play area, click or press **Space** when the pot crosses the gold ring. 
 
 **Practice** gives you unlimited slower swings. Use the pause button or Escape to pause, resume or restart. Switching tabs pauses play. The best score out of six and sound preference are saved locally when browser storage is available. Reduced motion keeps the timing cues while removing camera shake and extra particles.
 
-## Edit the 3D opening
+## Edit the Three.js scenes
 
 [Festival opening](previews/festival-intro.jpg) · [Mobile opening](previews/festival-mobile.jpg) · [Game selector](previews/desktop.jpg)
 
-The opening and the featured game share one Three.js canvas. Objects are built on first use. The renderer caps pixel density, lowers resolution when frames run slowly and pauses when the hero leaves the screen. The two festival cards use stills to avoid creating extra renderers. Browsers without WebGL 2 use the same set of stills throughout the opening.
+The hub and both playable games share a local Three.js bundle. Each page creates one WebGL 2 canvas and builds its own scene. Objects are built on first use. The renderer caps pixel density, lowers resolution when frames run slowly and pauses when the hero leaves the screen. The two festival cards use stills to avoid creating extra renderers. Browsers without WebGL 2 use the same set of stills throughout the opening.
+
+In Uriyadi the pendulum and target use the same coordinates at every resolution. The 3D staff reaches the clay after 104 ms. In Vallam Kali the shader samples one render of the crews to draw their rippled reflections. The race dial and referee run independently of the water and crew visuals. Under load the renderer lowers pixel density, reduces antialiasing and skips redundant frames. A lost or unavailable WebGL context switches gameplay to Canvas 2D for the rest of the page visit. When opened from disk, the lake uses the HTML landscape behind the water because local image uploads to WebGL may be blocked.
 
 Use Node.js 20 or later. Run `npm ci` once, then run `npm run build` after editing the source in `scenes/`. Commit the generated `intro.js` alongside the source so local files and static hosts both work. Use `index.html#intro` to review the opening. Check swiping, Skip, Replay and reduced motion after changes.
 
 ## Files and attribution
 
 - `index.html`, `style.css`, `hub.js` implement the single-page design study. All entries are local editorial content.
+- `scenes/stage.js` selects the renderer, controls resolution and handles context loss. `scenes/game-tools.js` contains shared geometry and texture helpers.
 - `scenes/main.js` manages the camera, lighting and animation. `scenes/model.js` provides geometry and instancing, `scenes/festival.js` and `scenes/sports.js` build the models, and `scenes/petals.js` draws a procedural texture for the Pookalam tray. Three.js is bundled locally under the [MIT licence](assets/three-LICENSE.txt).
 - `assets/scene-*.webp` are transparent stills rendered from these models at the reduced-motion pose.
 - `assets/hero.webp` and `assets/atlas.webp` are original AI-generated concept illustrations. They appear in the game catalogue and previews.
-- `uriyadi.html` and `uriyadi.css` provide the bilingual game screen. `uriyadi.js` handles the pendulum, input timing, scoring and synthesized sound effects. `uriyadi-art.js` draws the rope, staff, clay fragments and petals on Canvas 2D.
+- `uriyadi.html` and `uriyadi.css` provide the bilingual game screen. `uriyadi.js` handles the pendulum, input timing, scoring and synthesized sound effects. `scenes/court.js` models the rope, thrown clay, garland, staff, fragments and petals. `uriyadi-art.js` supplies the Canvas fallback.
 - `assets/courtyard.webp` and `assets/uriyadi.webp` are original AI-generated illustrations loaded only on the game page.
-- `vallam.html`, `vallam.css` and `vallam.js` provide the racing screen and room controls. `vallam-art.js` draws the articulated crews and animated water over the original AI-generated `assets/backwaters.webp` landscape.
+- `vallam.html`, `vallam.css` and `vallam.js` provide the racing screen and room controls. `scenes/regatta.js` animates the boats, crews and spray. `scenes/lake.js` shades water and reflections over the original AI-generated `assets/backwaters.webp` landscape. `vallam-art.js` supplies the Canvas fallback.
 - `rowing.js` shares timing and scoring between the game and `server.mjs`. The reusable `crews.mjs` holds team membership, turn rotation and reconnection.
 - The flower mark is an original SVG. The opening uses DM Sans and Noto Sans Malayalam. Font licences are in `assets`. The game menus share the typography and controls defined in `game.css`.
 - Research links accompany each idea. No source photographs, recordings or song transcriptions are included.

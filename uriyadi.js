@@ -442,7 +442,7 @@
   image.src = "assets/uriyadi.webp";
   Promise.all([image.decode(), $(".yard").decode()])
     .then(() => {
-      court = createCourt($("#action"), image, reduced);
+      court = (window.gameStage || createCourt)($("#action"), image, reduced);
       resize();
       window.addEventListener("resize", resize);
       $("#start").disabled = $("#train").disabled = false;

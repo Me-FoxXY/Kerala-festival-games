@@ -502,7 +502,7 @@
   photo
     .decode()
     .then(() => {
-      art = backwaters($("canvas"), photo, matchMedia("(prefers-reduced-motion:reduce)"));
+      art = (window.gameStage || backwaters)($("canvas"), photo, matchMedia("(prefers-reduced-motion:reduce)"));
       window.addEventListener("resize", () => {
         art.resize();
         art.frame(clock(), race?.lanes);

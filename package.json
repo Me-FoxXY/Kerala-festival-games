@@ -4,7 +4,7 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
-    "build": "esbuild scenes/main.js --bundle --target=es2020 --minify --outfile=intro.js"
+    "build": "esbuild scenes/stage.js --bundle --target=es2020 --minify --outfile=intro.js"
   },
   "engines": {
     "node": ">=20"
