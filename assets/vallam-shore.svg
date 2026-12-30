@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#bad7e7"/>
+      <stop offset=".18" stop-color="#d2e4ed"/>
+      <stop offset="1" stop-color="#9cbfd9"/>
+    </linearGradient>
+    <radialGradient id="dawn" cx=".27" cy="0" r=".59">
+      <stop stop-color="#ffeab8"/>
+      <stop offset=".38" stop-color="#ffdfc8" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#fde7d3" stop-opacity="0"/>
+    </radialGradient>
+    <path id="palm" d="M0 0Q5-25 16-39Q6-36 4-28Q3-36 12-40Q2-41-3-35Q-1-44 12-43Q5-49 0-47Q9-52 16-44Q16-51 25-54L19-44Q32-53 38-44Q29-47 21-41Q33-44 35-33Q30-39 21-39Q28-33 24-26Q23-34 18-38Q12-32 12-25Q9-33 14-36Q6-22 5 0Z"/>
+    <g id="bank">
+      <path d="M0-28q14-6 20 2q9-5 17 8q13-8 20 3q15-4 22 4q14-6 20 3l30-2q9-6 14-2q9-6 14 4q13-4 17 1l75 7H0Z"/>
+      <use href="#palm" transform="translate(42 -10) scale(1.1)"/>
+      <use href="#palm" transform="translate(41 -10) scale(-.7 .86)"/>
+      <use href="#palm" transform="translate(67 -8) scale(.76)"/>
+      <use href="#palm" transform="translate(146 -8) scale(-.53 .56)"/>
+      <use href="#palm" transform="translate(157 -5) scale(.36)"/>
+    </g>
+    <pattern id="ripples" width="373" height="56" patternUnits="userSpaceOnUse">
+      <path stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"
+        d="M13 5h38m6 0h7m44 10h26m22 13h19m41 17h51m-2-35h19m11 0h31m14 24h27M21 46h13m17-17h46m2 15h5m216 6h18M193 3h22"/>
+      <path stroke="#527fa6" stroke-linecap="round" opacity=".22"
+        d="M39 9h14m46 14h66m-3 9h24m67 15h27m-2-22h19m21 0h27M25 51h47m-67-23h24m160-12h10"/>
+    </pattern>
+  </defs>
+  <path fill="#93a2c3" opacity=".26" d="M0 28Q77 16 158 44T315 56Q364 60 462 48T620 44Q760 65 899 34T1157 41Q1234 62 1302 33T1440 12V73H0Z"/>
+  <path fill="#738daf" opacity=".31" d="M0 29Q138 51 205 48T361 61Q451 67 509 54T700 58Q818 68 858 55T1060 50Q1168 61 1297 40T1440 44V72H0Z"/>
+  <path fill="#6084a4" opacity=".42" d="M0 50Q176 46 291 65Q427 69 518 62T745 63Q811 53 940 54T1160 60Q1320 50 1440 30V70H0Z"/>
+  <path fill="url(#water)" d="M0 69h1440v91H0Z"/>
+  <path fill="url(#dawn)" d="M0 69h1440v91H0Z"/>
+  <g fill="#456888" opacity=".7">
+    <use href="#bank" transform="translate(0 75)"/>
+    <use href="#bank" transform="translate(1440 75) scale(-1 1)"/>
+  </g>
+  <path fill="url(#ripples)" d="M0 77h1440v83H0Z"/>
+  <path stroke="#fff6d9" stroke-width="2" stroke-linecap="round" d="M292 71h198m-155 5h117m-85 5h43m-62 6h73m-98 4h35m14 0h28m-43 7h68m-39 7h54m-104 7h66m13 0h12m-50 10h32m-66 7h50m16 7h34m-78 11h33"/>
+</svg>

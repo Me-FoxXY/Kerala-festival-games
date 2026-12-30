@@ -20,34 +20,24 @@
     document.querySelectorAll("[data-label]").forEach((e) => e.setAttribute("aria-label", e.dataset.label));
   }
   // Decorative motion is independent of race timing and pauses in rooms.
-  const garden = $(".garden");
-  const blades = Array.from({ length: 16 }, (_, i) => {
-    const f = i / 16;
-    return `<g transform="translate(${9 + 145 * f + 115 * f * f} ${236 - 376 * f + 151 * f * f}) rotate(${-67 + f * 54}) scale(${1.15 - f * 0.72})"><path d="M0 0Q54 -63 133 -72Q53 -44 0 0M0 0Q76 19 112 100Q71 45 0 0"/></g>`;
-  }).join("");
-  const palm = `<svg viewBox="0 0 300 240"><path d="M6 241 Q82 46 276 10 Q79 57 10 243Z"/>${blades}</svg>`;
-  garden.innerHTML = palm + palm;
-  for (let i = 0; i < 13; i++) {
-    const piece = document.createElement("i");
-    piece.style.cssText = `--x:${(3 + i * 38) % 98}%;--duration:${18 + ((i * 7) % 13)}s;--delay:-${(i * 11) % 23}s;--size:${10 + (i % 4) * 3}px`;
-    garden.append(piece);
-  }
+  const backwater = $(".backwater");
   const motion = $("#motion");
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
-  function leaves(off) {
-    garden.classList.toggle("still", off);
+  function pauseBoats(off) {
+    backwater.classList.toggle("still", off);
     motion.setAttribute(
       "aria-label",
-      off ? tr("Resume falling leaves", "ഇലകൾ ചലിപ്പിക്കുക") : tr("Pause falling leaves", "ഇലകൾ നിർത്തുക"),
+      off ? tr("Resume boats", "വള്ളങ്ങൾ ചലിപ്പിക്കുക") : tr("Pause boats", "വള്ളങ്ങളുടെ ചലനം നിർത്തുക"),
     );
     motion.querySelector("path").setAttribute("d", off ? "M7 4l12 8-12 8Z" : "M7 5h3v14H7zM14 5h3v14h-3z");
   }
-  leaves(preference.matches || read("leaves") === "off");
-  preference.addEventListener("change", () => leaves(preference.matches));
+  const syncMotion = () => pauseBoats(preference.matches || read("boats") === "off");
+  syncMotion();
+  preference.addEventListener("change", syncMotion);
   motion.onclick = () => {
-    const off = !garden.classList.contains("still");
-    leaves(off);
-    save("leaves", off ? "off" : "on");
+    const off = !backwater.classList.contains("still");
+    pauseBoats(off);
+    save("boats", off ? "off" : "on");
   };
   // A small racing pennant, polished wooden hull and oars for each crew.
   document.querySelectorAll(".pair label").forEach((el) =>

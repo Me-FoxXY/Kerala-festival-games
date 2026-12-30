@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#fff9ed" />
+    <meta name="theme-color" content="#d3e6fb" />
     <title>Vallam Kali · Kalikkalam</title>
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/vallam-race.webp" as="image" />
@@ -19,15 +19,14 @@
       <img id="shore" src="assets/backwaters.webp" alt="" fetchpriority="low" />
       <canvas aria-hidden="true"></canvas>
       <section id="menu">
-        <div class="garden" aria-hidden="true"></div>
         <nav>
           <a id="home" href="index.html#games" aria-label="Back to Kalikkalam" data-label="കളിക്കളത്തിലേക്ക്">
             <svg viewBox="0 0 52 46" class="crest" aria-hidden="true">
               <circle cx="28" cy="18" r="14" fill="#f4ab36" />
-              <path d="M3 10Q13 33 48 21Q12 44 3 10Z" fill="#184b3d" />
+              <path d="M3 10Q13 33 48 21Q12 44 3 10Z" fill="#1f355a" />
               <path
                 d="M9 33q5-4 10 0t10 0t10 0t10 0M14 40q5-4 10 0t10 0t10 0"
-                stroke="#197060"
+                stroke="#3c719a"
                 stroke-width="2.5"
                 stroke-linecap="round"
                 fill="none"
@@ -36,7 +35,7 @@
             ><span data-ml="കളിക്കളം">Kalikkalam</span>
           </a>
           <div class="tools">
-            <button id="motion" aria-label="Pause falling leaves" data-label="ഇലകൾ നിർത്തുക">
+            <button id="motion" aria-label="Pause boats" data-label="വള്ളങ്ങളുടെ ചലനം നിർത്തുക">
               <svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
             </button>
             <button id="help" aria-label="How to play" data-label="കളിക്കുന്ന വിധം">
@@ -126,7 +125,68 @@
             </div>
           </section>
         </div>
-        <footer><span data-ml="നിർമ്മിച്ചത്">Created by</span> <b>Me-FoxXY</b></footer>
+        <footer>
+          <div class="backwater still" aria-hidden="true">
+            <svg class="skiff houseboat" viewBox="0 0 144 54">
+              <g class="bobbing">
+                <path fill="#446993" opacity=".38" d="M24 42h104l-18 3H38zm26 6h49l-35 2Z" />
+                <path
+                  stroke="#fff9e7"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  d="M2 40h50m12 0h57M16 44h11"
+                />
+                <path fill="#344761" d="M28 34V23h84v12Z" />
+                <path stroke="#ebae60" stroke-width="4" stroke-dasharray="10 4" d="M37 28h59" />
+                <path fill="#ac6338" d="M23 27Q28 8 44 8h40q12 0 18 9q12-2 16 8H56q-13-18-33 2Z" />
+                <path fill="#e7ac5c" d="M25 22Q31 7 44 7h38q13 0 17 11H59Q48 5 25 22Z" />
+                <path
+                  fill="none"
+                  stroke="#874835"
+                  stroke-width="1.6"
+                  d="M41 10q10 0 17 15m3-16q6 1 11 15m6-15q6 1 12 15"
+                />
+                <path stroke="#243d5b" stroke-width="2" d="M112 34V5" />
+                <path fill="#de6041" d="M111 4L96 9l15 3Z" />
+                <path fill="#253d5c" d="M14 22q19 12 65 10q46 0 61-15q-7 20-28 23H39Q20 38 14 22Z" />
+                <path fill="none" stroke="#ffc875" stroke-width="1.5" d="M22 30q23 9 89 5l15-4" />
+              </g>
+            </svg>
+            <svg class="skiff canoe" viewBox="0 0 100 44">
+              <g class="bobbing">
+                <path stroke="white" stroke-linecap="round" stroke-width="2" d="M47 34h50m-17 3h9M6 34h20" />
+                <path fill="#3b5c87" opacity=".4" d="M17 36h58l-25 2zm14 4h20l-12 2Z" />
+                <circle fill="#203652" cx="55" cy="11" r="4" />
+                <path fill="#c45e41" d="M51 15l7-1 5 13H45Z" />
+                <path stroke="#233f61" stroke-width="2.6" fill="none" d="M54 17l-6 5-9-3" />
+                <path fill="#213957" d="M4 18q16 13 81 4Q79 38 27 33Q10 32 4 18Z" />
+                <path class="paddle" fill="#303e59" d="M50 10l2 1-24 23q-8 10-8 4Z" />
+              </g>
+            </svg>
+            <svg class="skiff racer" viewBox="0 0 144 48">
+              <g class="bobbing">
+                <path stroke="white" stroke-linecap="round" stroke-width="2" d="M2 37h71m-56 4h21m75-4h27" />
+                <path fill="#3b5c87" opacity=".44" d="M23 40h93l-24 2H48Zm33 5h24l-17 1Z" />
+                <path stroke="#34445d" stroke-width="2" d="M25 25V3" />
+                <path fill="#ce4a34" d="M24 2L7 5l6 3-5 4 16-2Z" />
+                <g id="oarsman">
+                  <circle cx="40" cy="19" r="3.2" fill="#223b5b" />
+                  <path fill="#ae5038" d="M37 21l5 1-4 10h-8Z" />
+                  <path class="paddle" fill="#284365" d="M47 21l1 1-11 14q-7 9-6 3Z" />
+                </g>
+                <use href="#oarsman" x="12" />
+                <use href="#oarsman" x="24" />
+                <use href="#oarsman" x="36" />
+                <use href="#oarsman" x="48" />
+                <use href="#oarsman" x="60" />
+                <use href="#oarsman" x="72" />
+                <path fill="#223e61" d="M15 13q10 17 40 17q69 0 84-11q-8 18-53 18H47Q18 37 15 13Z" />
+                <path stroke="#fdb75b" fill="none" d="M30 29q30 10 96 0" />
+              </g>
+            </svg>
+          </div>
+          <span class="credit"><span data-ml="നിർമ്മിച്ചത്">Created by</span> <b>Me-FoxXY</b></span>
+        </footer>
       </section>
       <header hidden>
         <button id="pause" hidden aria-label="Pause" data-label="ഇടവേള">

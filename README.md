@@ -21,6 +21,8 @@ The room server stores temporary matches in memory. There are no player accounts
 
 [Lobby](previews/vallam-lobby.jpg) · [Mobile lobby](previews/vallam-lobby-mobile.jpg) · [Race](previews/vallam.jpg) · [Mobile race](previews/vallam-mobile.jpg)
 
+The lobby shows a houseboat, a canoe and a snake boat crossing the backwaters at dawn. The pause button next to **How to play** stops the boats and remembers your choice on this device. They start paused when your device requests reduced motion.
+
 Choose **Solo**, pick Red or Blue and select **Start race**. The computer takes the other boat. Your crew choice is remembered on this device. Both solo and team races cycle through three challenges. Each four-second turn gives you three strokes.
 
 - **Letters** — Press the letter shown in the circle when the white dot crosses gold. Type it or tap one of the four on-screen keys.
