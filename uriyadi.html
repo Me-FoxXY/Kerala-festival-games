@@ -3,32 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#183a29" />
+    <meta name="theme-color" content="#35152c" />
     <title>Uriyadi · Kalikkalam</title>
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/uriyadi.webp" as="image" />
-    <link rel="preload" href="assets/courtyard.webp" as="image" />
+    <link rel="preload" href="assets/uriyadi-dusk.webp" as="image" />
     <link rel="stylesheet" href="uriyadi.css" />
-    <link rel="stylesheet" href="game.css" />
+    <link rel="preload" href="assets/berkshire-swash.woff2" as="font" type="font/woff2" crossorigin />
     <script defer src="uriyadi-art.js"></script>
     <script defer src="intro.js"></script>
     <script defer src="uriyadi.js"></script>
   </head>
   <body>
     <main id="court" data-mode="ready">
-      <img class="yard" src="assets/courtyard.webp" alt="" fetchpriority="high" />
+      <img class="yard" src="assets/uriyadi-dusk.webp" alt="" fetchpriority="high" />
+      <div id="lights" aria-hidden="true"></div>
       <canvas id="action" aria-hidden="true"></canvas>
       <header>
-        <a class="control" href="index.html#games" id="home">
+        <a class="control" href="index.html#games" id="home" aria-label="Games" data-label="കളികൾ">
           <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
           <span data-ml="കളികൾ">Games</span>
         </a>
         <div class="tools">
+          <button class="control" id="motion" aria-label="Pause animation" data-label="ചലനം നിർത്തുക">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" stroke="none" d="M6 5h4v14H6zM14 5h4v14h-4z" />
+            </svg>
+          </button>
           <button class="control" id="help" aria-label="How to play" data-label="കളിക്കുന്ന വിധം">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9" />
-              <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14M12 17h.01" />
-            </svg>
+              <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14M12 17h.01" /></svg
+            ><span data-ml="കളിക്കുന്ന വിധം">How to play</span>
           </button>
           <button class="control" id="sound" aria-label="Sound effects" data-label="ശബ്ദം" aria-pressed="true">
             <svg viewBox="0 0 24 24">
@@ -48,25 +54,30 @@
       <section id="hud" hidden>
         <div id="count"></div>
         <div id="marks" aria-hidden="true"></div>
+        <span id="points"></span>
       </section>
       <div id="callout" role="status"></div>
-      <section id="welcome" class="bottom">
+      <section id="welcome" aria-labelledby="title">
         <div class="cap">
-          <img src="assets/mark.svg" width="21" height="21" alt="" /><span data-ml="മൂന്ന് അടി · മൂന്ന് കലം"
-            >Three swings · Three pots</span
-          >
+          <span data-ml="മൂന്ന് അടി">Three swings</span><i></i><span data-ml="മൂന്ന് കലം">Three pots</span>
         </div>
-        <h1 data-ml="ഉറിയടി">Uriyadi</h1>
-        <p data-ml="കലം സ്വർണവട്ടത്തിൽ എത്തുമ്പോൾ അടിക്കൂ.">Strike when the pot reaches the golden ring.</p>
+        <h1 id="title" data-ml="ഉറിയടി">Uriyadi</h1>
+        <p data-ml="കലം സ്വർണവട്ടത്തിൽ എത്തുമ്പോൾ അടിക്കൂ.">
+          Time your strike as the pot swings through the golden ring.
+        </p>
         <div class="row">
           <button id="start" class="primary" disabled>
-            <svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor" /></svg
-            ><span data-ml="കളിക്കാം">Start game</span>
+            <svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor" /></svg>
+            <span data-ml="കളിക്കാം">Start game</span>
           </button>
-          <button id="train" class="glass" data-ml="പരിശീലനം" disabled>Practice</button>
+          <button id="train" class="glass" disabled>
+            <svg viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6" /></svg>
+            <span data-ml="പരിശീലനം">Practice</span>
+          </button>
         </div>
         <small id="record"></small>
       </section>
+      <footer><span data-ml="നിർമ്മിച്ചത്">Created by</span> <b>Me-FoxXY</b></footer>
       <section class="bottom" id="play" hidden>
         <p id="tip"></p>
         <div class="row">
@@ -81,7 +92,7 @@
       <div id="failure" role="alert" hidden></div>
     </main>
     <dialog id="sheet" aria-labelledby="heading">
-      <img width="42" height="42" src="assets/mark.svg" alt="" />
+      <img width="48" height="48" src="assets/uriyadi.webp" alt="" />
       <div id="eyebrow"></div>
       <h2 id="heading"></h2>
       <div id="message"></div>

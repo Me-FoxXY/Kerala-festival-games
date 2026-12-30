@@ -340,10 +340,18 @@ export function court({ scene, camera, renderer, reduced }) {
   const bat = staff(root),
     ring = guide(root),
     particles = fragments(root, mat);
+  // Tapping the lobby pot only disturbs its garland. No fragments or scoring.
+  const loose = new T.InstancedMesh(new T.SphereGeometry(1, 6, 4), new T.MeshPhongMaterial(), 14);
+  const flower = new T.Object3D();
+  loose.frustumCulled = false;
+  for (let i = 0; i < loose.count; i++)
+    loose.setColorAt(i, new T.Color([0xffa408, 0xe65717, 0xffcd39][i % 3]));
+  root.add(loose);
   const motes = dust(root);
   motes.material.size = 2.75;
   const shadow = shade(root, 0, 0, -1, 1.36, 0.206, 0.83);
   shadow.rotation.x = 0;
+  const shadowSize = shadow.scale.clone();
   const floorGuide = guide(root);
   floorGuide.scale.y = 0.2;
   floorGuide.material.opacity = 0.8;
@@ -369,15 +377,28 @@ export function court({ scene, camera, renderer, reduced }) {
     const wobble = !quiet && result?.graze && hit >= 0 ? 0.14 * sin(hit * 28) * Math.exp(-hit * 6) : 0;
     const shake = !quiet && broken ? 0.033 * Math.max(0, 1 - hit / 0.18) : 0;
     root.position.set(cx + r * shake * sin(hit * 120), -cy + r * shake * cos(hit * 87), 0);
+    hanger.scale.setScalar(p.scale ?? 1);
     hanger.position.set(p.dx, (cy - p.y) / r, 0);
     hanger.rotation.z = -p.angle - wobble;
     rope.rotation.z = broken && !quiet ? 0.21 * sin(hit * 21) * Math.exp(-hit * 4) : 0;
     jar.visible = !broken;
     jar.rotation.x = tilt;
     jar.rotation.y = quiet ? 0 : p.dx * 0.168;
-    shadow.visible = !broken;
-    shadow.position.x = p.dx;
+    shadow.visible = !broken && p.ground !== null;
+    shadow.position.set(p.dx, active ? floor : (cy - p.ground) / r, -1);
+    shadow.scale.copy(shadowSize).multiplyScalar(p.scale ?? 1);
     shadow.material.opacity = 0.82 - p.lift * 0.41;
+    loose.visible = Boolean(p.petals);
+    if (loose.visible) {
+      p.petals.forEach(({ x, y, spin, size }, i) => {
+        flower.position.set((x - cx) / r, (cy - y) / r, 2);
+        flower.rotation.set(spin * 0.5, 0, spin);
+        flower.scale.set(size * 0.58, size, size * 0.28);
+        flower.updateMatrix();
+        loose.setMatrixAt(i, flower.matrix);
+      });
+      loose.instanceMatrix.needsUpdate = true;
+    }
     motes.visible = !quiet;
     motes.rotation.z = t * 0.041;
     ring.visible = active && !result;

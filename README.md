@@ -45,7 +45,9 @@ The server validates turns and timing. Names are remembered locally and the curr
 
 ## Play Uriyadi
 
-[Desktop preview](previews/uriyadi.jpg) · [Phone preview](previews/uriyadi-mobile.jpg)
+[Lobby](previews/uriyadi-lobby.jpg) · [Mobile lobby](previews/uriyadi-lobby-mobile.jpg) · [Game](previews/uriyadi.jpg) · [Mobile game](previews/uriyadi-mobile.jpg)
+
+In the dusk courtyard, tap the hanging pot to shake petals loose from the garland. The lobby pause button stops the swing and fireflies. This preference is saved locally and leaves the timing of actual rounds unchanged.
 
 Tap the play area, click or press **Space** when the pot crosses the gold ring. You have three swings. A break scores one point and a centre hit scores two. The second pot swings faster. On the last swing, let the raised pot fall back into reach before striking. You can wait for another pass without losing a try.
 
@@ -69,9 +71,9 @@ Use Node.js 20 or later. Run `npm ci` once, then run `npm run build` after editi
 - `assets/scene-*.webp` are transparent stills rendered from these models at the reduced-motion pose.
 - `assets/hero.webp` and `assets/atlas.webp` are original AI-generated concept illustrations. They appear in the game catalogue and previews.
 - `uriyadi.html` and `uriyadi.css` provide the bilingual game screen. `uriyadi.js` handles the pendulum, input timing, scoring and synthesized sound effects. `scenes/court.js` models the rope, thrown clay, garland, staff, fragments and petals. `uriyadi-art.js` supplies the Canvas fallback.
-- `assets/courtyard.webp` and `assets/uriyadi.webp` are original AI-generated illustrations loaded only on the game page.
+- `assets/uriyadi-dusk.webp` and `assets/uriyadi.webp` are original AI-generated illustrations loaded only on the game page.
 - `vallam.html`, `vallam.css` and `vallam.js` provide the racing screen and room controls. `scenes/regatta.js` animates the boats, crews and spray. `scenes/lake.js` shades water and reflections over the original AI-generated `assets/backwaters.webp` landscape. `vallam-art.js` supplies the Canvas fallback.
 - `challenges.js` generates reusable letter, direction and rhythm prompts. Both crews receive the same prompts in order and each crew progresses independently. The server checks the active seat, turn, stroke index, input and timing.
 - `rowing.js` shares timing and scoring between the game and `server.mjs`. The reusable `crews.mjs` holds team membership, turn rotation and reconnection.
-- The flower mark is an original SVG. The opening uses DM Sans and Noto Sans Malayalam. Font licences are in `assets`. Uriyadi uses the shared game styles in `game.css`. Vallam Kali uses its own layout in `vallam.css`, with Fraunces, DM Sans, Noto Sans Malayalam and the original AI-generated boat race illustration in `assets/vallam-race.webp`.
+- The flower mark is an original SVG. The opening uses DM Sans and Noto Sans Malayalam. Font licences are in `assets`. Uriyadi uses Berkshire Swash and Baloo Chettan 2 for the English and Malayalam titles, with its own layout in `uriyadi.css`. Vallam Kali uses its own layout in `vallam.css`, with Fraunces, DM Sans, Noto Sans Malayalam and the original AI-generated boat race illustration in `assets/vallam-race.webp`.
 - Research links accompany each idea. No source photographs, recordings or song transcriptions are included.

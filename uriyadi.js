@@ -129,11 +129,91 @@
   const time = () => ((pausedAt ?? performance.now()) - start) / 1000;
   const config = () => (mode === "round" ? rounds[attempt] : training);
   const active = () => mode !== "ready";
+  // Use the same gravity curve as a real round, with a gentler arc in the lobby.
+  const motion = $("#motion");
+  const lights = $("#lights");
+  for (let i = 0; i < 19; i++) {
+    const spark = document.createElement("i");
+    spark.style.left = ((i * 37) % 97) + 1 + "%";
+    spark.style.top = ((i * 53) % 76) + 15 + "%";
+    spark.style.animationDuration = 4 + (i % 6) * 0.77 + "s";
+    spark.style.animationDelay = -i * 0.93 + "s";
+    lights.append(spark);
+  }
+  let stillAt = null,
+    lastKnock = -10,
+    knockOrigin,
+    lobbyOrbit;
+  function setMotion(still) {
+    if (still && stillAt === null) stillAt = time();
+    if (!still && stillAt !== null) {
+      start += (time() - stillAt) * 1000;
+      stillAt = null;
+    }
+    lights.classList.toggle("still", still);
+    motion.ariaLabel = still ? tr("Resume animation", "ചലനം തുടരുക") : tr("Pause animation", "ചലനം നിർത്തുക");
+    motion.querySelector("path").setAttribute("d", still ? "M6 4 19 12 6 20Z" : "M6 5h4v14H6zM14 5h4v14h-4z");
+    if (!active() && court && !sheet.open) {
+      cancelAnimationFrame(frame);
+      loop();
+    }
+  }
+  function syncMotion() {
+    let off = reduced.matches;
+    try {
+      off ||= localStorage.getItem("kalikkalam.uriyadi.motion") === "off";
+    } catch {}
+    setMotion(off);
+  }
+  motion.onclick = () => {
+    setMotion(stillAt === null);
+    try {
+      localStorage.setItem("kalikkalam.uriyadi.motion", stillAt === null ? "on" : "off");
+    } catch {}
+  };
+  reduced.addEventListener("change", () => {
+    if (!active()) syncMotion();
+  });
+  function lobbyPose(t) {
+    const { w, h, cx, cy, r } = dims;
+    const stacked = w <= h;
+    const size = stacked ? Math.min(w * 0.249, h * 0.143) : Math.min(w * 0.138, h * 0.213);
+    const length = h * (stacked ? 0.43 : 0.64);
+    const recoil = t - lastKnock;
+    const angle = lobbyOrbit((t / 5.8 + 0.179) % 1) + 0.067 * Math.sin(recoil * 15) * Math.exp(-recoil * 2.6);
+    const x = w * (stacked ? 0.5 : 0.708) + Math.sin(angle) * length;
+    const y = h * (stacked ? 0.295 : 0.452) - (1 - Math.cos(angle)) * length;
+    return {
+      x,
+      y,
+      petals: recoil < 0.82 ? loosePetals(recoil) : null,
+      angle: -angle,
+      dx: (x - cx) / r,
+      lift: 0,
+      scale: size / r,
+      ground: stacked ? null : h * 0.877,
+    };
+  }
+  // A tap shakes a few flowers loose. Both renderers sample the same arcs.
+  function loosePetals(age) {
+    const { w, h, r } = dims;
+    return Array.from({ length: 14 }, (_, i) => {
+      const side = i % 2 ? -1 : 1;
+      const speed = 1 + ((i * 7) % 13) / 8;
+      return {
+        x: knockOrigin.x * w + r * side * (0.52 + speed * age),
+        y: knockOrigin.y * h + r * (5 * age * age - age * (0.45 + (i % 5) * 0.43)),
+        spin: i + age * side * 10,
+        size: (0.063 + 0.017 * (i % 3)) * (1 - smooth((age - 0.48) / 0.34)),
+      };
+    });
+  }
   function resize() {
     dims = court.resize();
     const span = Math.min(dims.w * 0.298, dims.r * 2.87);
     orbit = swingTable(Math.asin(span / (dims.cy + dims.h * 0.18)));
-    if (pausedAt !== null) draw();
+    lobbyOrbit = swingTable(Math.min(0.205, (dims.w / dims.h) * (dims.w <= dims.h ? 0.255 : 0.112)));
+    if (pausedAt !== null || (!active() && stillAt !== null)) draw();
   }
   function pose(t) {
     const { r, h, cx, cy } = dims;
@@ -211,6 +291,7 @@
             );
           })
           .join("");
+    $("#points").textContent = practice ? "" : tr("Score ", "സ്കോർ ") + score + "/6";
     $("#keys").textContent = coarse.matches
       ? tr("Tap anywhere to strike", "അടിക്കാൻ സ്ക്രീനിൽ തൊടൂ")
       : tr("Click anywhere or press Space", "ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ Space അമർത്തുക");
@@ -231,11 +312,15 @@
     show("#play", active());
     show("#hud", active());
     show("#pause", active());
+    show("#motion", !active());
     show("#challenge", mode === "practice");
     strike.setAttribute("aria-disabled", "false");
     hud();
     start = performance.now();
-    loop();
+    lastKnock = -10;
+    stillAt = null;
+    if (active()) loop();
+    else syncMotion();
   }
   function swing(stamp) {
     if (!active() || event || sheet.open || pausedAt !== null) return;
@@ -278,6 +363,11 @@
       );
   }
   function draw() {
+    if (!active()) {
+      const t = stillAt ?? time();
+      court.render({ p: lobbyPose(t), t, active: false, age: 10 });
+      return;
+    }
     const t = time(),
       age = event ? t - event.at : 10;
     // Hold the launch position during the 104 ms it takes the stick to arrive, then let a missed pot keep swinging.
@@ -288,9 +378,8 @@
       Object.assign(p, event.p, { x: dims.cx + event.p.dx * dims.r, y: dims.cy + event.p.dy * dims.r });
     }
     const changeover = event ? smooth((age - 0.89) / 0.38) : 1 - smooth(t / 0.31);
-    if (!reduced.matches && active()) p.y -= (dims.h * 0.59 + dims.r) * changeover;
+    if (!reduced.matches) p.y -= (dims.h * 0.59 + dims.r) * changeover;
     court.render({ p, t, active: active(), age, result: event?.result, particles: event?.particles });
-    if (!active()) return;
     const aligned = !event && t >= 0.32 && p.inside;
     const disabled = Boolean(event) || t < 0.32;
     if (strike.ariaDisabled !== String(disabled)) strike.ariaDisabled = String(disabled);
@@ -324,7 +413,7 @@
   }
   function loop() {
     draw();
-    if (pausedAt === null) frame = requestAnimationFrame(loop);
+    if (pausedAt === null && (active() || stillAt === null)) frame = requestAnimationFrame(loop);
   }
   function dialog(kind) {
     if (sheet.open) return;
@@ -336,6 +425,7 @@
     const hits = results.filter((r) => r.hit).length;
     const perfect = results.filter((r) => r.perfect).length;
     $("#eyebrow").textContent = done ? tr("Final score", "ആകെ സ്കോർ") : tr("Uriyadi", "ഉറിയടി");
+    sheet.dataset.kind = kind;
     $("#heading").textContent = done
       ? score + " / 6"
       : help
@@ -416,6 +506,17 @@
   // Pointer-down timestamps avoid waiting for click synthesis on touch screens.
   $("#court").addEventListener("pointerdown", (e) => {
     if (!e.isPrimary || e.button !== 0 || e.target.closest("a,button:not(#strike)")) return;
+    if (!active() && court && stillAt === null && !reduced.matches) {
+      const t = time();
+      const p = lobbyPose(t);
+      if (t - lastKnock > 0.82 && Math.hypot(e.clientX - p.x, e.clientY - p.y) < p.scale * dims.r) {
+        lastKnock = t;
+        knockOrigin = { x: p.x / dims.w, y: (p.y - dims.r * p.scale * 0.57) / dims.h };
+        unlock();
+        burst(0, 560, 240, 0.7, 0.17, 6);
+      }
+      return;
+    }
     if (active()) {
       e.preventDefault();
       swing(e.timeStamp);

@@ -273,7 +273,15 @@
       ctx.globalAlpha = 1;
       if (!broken) {
         ctx.globalAlpha = (0.83 - pose.lift * 0.35) * smooth(pose.y / cy);
-        ctx.drawImage(shadow, pose.x - 1.3 * r, ground - 0.21 * r, 2.6 * r, 0.42 * r);
+        const size = r * (pose.scale ?? 1);
+        if (pose.ground !== null)
+          ctx.drawImage(
+            shadow,
+            pose.x - 1.3 * size,
+            (pose.ground ?? ground) - 0.21 * size,
+            2.6 * size,
+            0.42 * size,
+          );
         ctx.globalAlpha = 1;
       }
       if (!playing) return;
@@ -292,6 +300,7 @@
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle + wobble);
+      if (p.scale) ctx.scale(p.scale, p.scale);
       const rw = Math.max(8, r * 0.185);
       const top = -h;
       const root = broken ? -r * (0.58 + 0.18 * smooth(age * 5)) : -r * 0.55;
@@ -409,6 +418,12 @@
       if (active && !result) target(p.inside && t >= 0.32, t);
       const wobble = near && !motion.matches ? sin(impact * 28) * 0.14 * Math.exp(-impact * 6) : 0;
       drawPot(p, broken, impact, wobble);
+      p.petals?.forEach(({ x, y, spin, size }, i) => {
+        ctx.fillStyle = ["#ffa408", "#e65717", "#ffcd39"][i % 3];
+        ctx.beginPath();
+        ctx.ellipse(x, y, size * r * 0.58, size * r, spin, 0, tau);
+        ctx.fill();
+      });
       if (active) swing(motion.matches ? 100 : age, t);
       if (broken && impact < 1.15) {
         if (!motion.matches) debris(particles, impact, { ...p, y: cy + p.dy * r });
