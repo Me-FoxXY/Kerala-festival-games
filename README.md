@@ -4,7 +4,7 @@ A proposed playground for Kerala festival games by **Me-FoxXY**. Kalikkalam is a
 
 **[Open the interactive concept](index.html)** · [Launch plan and production checklist](PLAN.md) · [Research and expansion ideas](RESEARCH.md)
 
-Open `index.html` directly in a browser. The hub and solo games need no installation, login, build step or database. For team races, run the room server below. English and Malayalam copy, posters and fonts are local. Source links and Virtual Pookalam need internet access.
+Open `index.html` directly in a browser. The hub and solo games need no installation, login, build step or database. For team races and tug of war, run the room server below. English and Malayalam copy, posters and fonts are local. Source links and Virtual Pookalam need internet access.
 
 ## Try the concept
 
@@ -12,8 +12,8 @@ Open `index.html` directly in a browser. The hub and solo games need no installa
 
 The opening moves from Vishu and Thrissur Pooram to village games and an Onam boat race. Use **Skip intro** or Escape to go straight to play. Choose **Replay intro** in the footer to see it again. Reduced motion skips the automatic opening and shows the scenes without animation on replay. Use [the opening link](index.html#intro) for a fresh preview or [the games link](index.html#games) to skip it.
 
-1. The intro slides up to reveal a gallery of three playable games. It advances every seven seconds. Pause it, swipe or drag across a painting, use the arrow buttons or choose a progress bar to jump to a game. With reduced motion on, the gallery starts paused.
-2. Scroll down to browse all five games in a fixed order. Filter them by **Solo** or **With friends**. Play **[Vallam Kali](vallam.html)** or **[Uriyadi](uriyadi.html)**, or preview the two upcoming games.
+1. The intro slides up to reveal a gallery of four playable games. It advances every seven seconds. Pause it, swipe or drag across a painting, use the arrow buttons or choose a progress bar to jump to a game. With reduced motion on, the gallery starts paused.
+2. Scroll down to browse all five games in a fixed order. Filter them by **Solo** or **With friends**. Play **[Vallam Kali](vallam.html)**, **[Uriyadi](uriyadi.html)** or **[Vadamvali](vadamvali.html)**. Preview Kuttiyum Kolum.
 3. Choose **Virtual Pookalam** to open [the existing game](https://virtual-pookalam-gray.vercel.app/) in its own tab. Its data and room codes stay there.
 4. Explore **Vishu Morning** and **Kudamattom Colours** as game concepts below the collection. Open **Festival guide** for more ideas. The concept remembers the language on this device and whether the intro has played in the current tab.
 
@@ -45,6 +45,16 @@ The default server listens only on this computer. For phones on a trusted local 
 
 The server validates turns and timing. Names are remembered locally and the current tab stores a temporary seat token. A player can reconnect for 25 seconds. Leaving mid-race or exceeding that grace period cancels the race and returns the other crew members to the lobby. Idle rooms expire after 30 minutes. Restarting the server clears rooms.
 
+## Play Vadamvali
+
+[Lobby](previews/vadamvali-lobby.jpg) · [Mobile lobby](previews/vadamvali-lobby-mobile.jpg) · [Teams](previews/vadamvali.jpg) · [Mobile solo](previews/vadamvali-mobile.jpg)
+
+Choose **Vs Maveli** for solo play. For teams, use the same server setup as Vallam Kali. Choose **Create room** and share your five-character code. Everyone joins through Vadamvali. Codes are specific to each game. The host can start once both sides have the same number of players, from 1v1 to 3v3.
+
+The first player on each side pulls, then the next pair takes over. Gold markers identify the active pair on larger teams. Each pair has 3.9 seconds to match three prompts. Tap the keys, use your keyboard or swipe in the direction shown. When the timing bar appears, match each arrow while the marker crosses gold. Missing a prompt costs 370 ms. Quick or precisely timed pulls earn extra points. Complete the sequence early for a speed bonus.
+
+The ribbon moves with the difference in team scores. From the third turn onward, an 18-point lead at the end of a turn wins the round. Otherwise the leader after six turns wins. A tie awards neither side a round. Win two rounds or lead after three to take the match. The host can bring everyone back to the room to play again.
+
 ## Play Uriyadi
 
 [Lobby](previews/uriyadi-lobby.jpg) · [Mobile lobby](previews/uriyadi-lobby-mobile.jpg) · [Game](previews/uriyadi.jpg) · [Mobile game](previews/uriyadi-mobile.jpg)
@@ -59,7 +69,7 @@ Tap the play area, click or press **Space** when the pot crosses the gold ring. 
 
 [Festival opening](previews/festival-intro.jpg) · [Mobile opening](previews/festival-mobile.jpg) · [Game selector](previews/desktop.jpg)
 
-The hub and both playable games share a local Three.js bundle. Each page creates one WebGL 2 canvas and builds its own scene. Objects are built on first use. The renderer caps pixel density, lowers resolution when frames run slowly and pauses when the hero leaves the screen. The web page only starts its 3D renderer when the intro plays. The game gallery and the two festival cards use stills. Browsers without WebGL 2 use the same set of stills throughout the opening.
+The hub and all three local games share a local Three.js bundle. Each page creates one WebGL 2 canvas and builds its own scene. Objects are built on first use. The renderer caps pixel density, lowers resolution when frames run slowly and pauses when the hero leaves the screen. The web page only starts its 3D renderer when the intro plays. The game gallery and the two festival cards use stills. Browsers without WebGL 2 use the same set of stills throughout the opening.
 
 In Uriyadi the pendulum and target use the same coordinates at every resolution. The 3D staff reaches the clay after 104 ms. In Vallam Kali the shader samples one render of the crews to draw their rippled reflections. The race dial and referee run independently of the water and crew visuals. Under load the renderer lowers pixel density, reduces antialiasing and skips redundant frames. A lost or unavailable WebGL context switches gameplay to Canvas 2D for the rest of the page visit. When opened from disk, the lake uses the HTML landscape behind the water because local image uploads to WebGL may be blocked.
 
@@ -75,6 +85,7 @@ Use Node.js 20 or later. Run `npm ci` once, then run `npm run build` after editi
 - `uriyadi.html` and `uriyadi.css` provide the bilingual game screen. `uriyadi.js` handles the pendulum, input timing, scoring and synthesized sound effects. `scenes/court.js` models the rope, thrown clay, garland, staff, fragments and petals. `uriyadi-art.js` supplies the Canvas fallback.
 - `assets/uriyadi-dusk.webp` and `assets/uriyadi.webp` are original AI-generated illustrations loaded only on the game page.
 - `vallam.html`, `vallam.css` and `vallam.js` provide the racing screen and room controls. `scenes/regatta.js` animates the boats, crews and spray. `scenes/lake.js` shades water and reflections over the original AI-generated `assets/backwaters.webp` landscape. `vallam-art.js` supplies the Canvas fallback.
+- `vadamvali.html`, `vadamvali.css` and `vadamvali.js` implement the room, controls and Canvas fallback. `tug.js` provides shared rules and the solo opponent. `scenes/tug.js` animates the athletes, rope, ribbon and dust. The poster and field in `assets/feature-vadam.webp` and `assets/vadam-field.webp` are original AI-generated illustrations.
 - `challenges.js` generates reusable letter, direction and rhythm prompts. Both crews receive the same prompts in order and each crew progresses independently. The server checks the active seat, turn, stroke index, input and timing.
 - `rowing.js` shares timing and scoring between the game and `server.mjs`. The reusable `crews.mjs` holds team membership, turn rotation and reconnection.
 - The flower mark is an original SVG. The hub uses Fraunces, DM Sans and Noto Sans Malayalam. Font licences are in `assets`. Uriyadi uses Berkshire Swash and Baloo Chettan 2 for the English and Malayalam titles, with its own layout in `uriyadi.css`. Vallam Kali uses its own layout in `vallam.css`, with Fraunces, DM Sans, Noto Sans Malayalam and the original AI-generated boat race illustration in `assets/vallam-race.webp`.

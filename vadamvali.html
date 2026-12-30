@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#063e3b" />
+    <title>Vadamvali · Kalikkalam</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" as="image" href="assets/feature-vadam.webp" />
+    <link rel="stylesheet" href="vadamvali.css" />
+    <script defer src="challenges.js"></script>
+    <script defer src="tug.js"></script>
+    <script defer src="intro.js"></script>
+    <script defer src="vadamvali.js"></script>
+  </head>
+  <body>
+    <main id="menu">
+      <section class="poster">
+        <nav>
+          <a href="index.html#games"
+            ><svg viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7" /></svg
+            ><span data-ml="കളികൾ">Games</span></a
+          >
+          <button id="help">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01" /></svg
+            ><span data-ml="കളിക്കുന്ന വിധം">How to play</span>
+          </button>
+        </nav>
+        <div class="title">
+          <div class="over"><i></i><span data-ml="ഓണം · വടംവലി മത്സരം">Onam · Tug of war</span></div>
+          <h1 data-ml="വടംവലി">Vadamvali</h1>
+          <p data-ml="ഒരുമിച്ച് വലിക്കൂ. ചുവന്ന നാട നിങ്ങളുടെ വശത്തേക്ക് എത്തിക്കൂ.">
+            Dig in, match the prompts and pull the red ribbon to your side.
+          </p>
+        </div>
+        <div class="stripe" aria-hidden="true"><b></b></div>
+      </section>
+      <section id="modes">
+        <div class="heading">
+          <h2 data-ml="മത്സരം തിരഞ്ഞെടുക്കൂ">Choose your match</h2>
+          <span data-ml="മൂന്നിൽ രണ്ട് ജയം">Best of three</span>
+        </div>
+        <div class="options">
+          <button id="solo">
+            <svg viewBox="0 0 32 32">
+              <path d="M4 10l6 5 6-9 6 9 6-5-3 13H7ZM8 27h16" />
+              <circle cx="16" cy="17" r="1.5" /></svg
+            ><span
+              ><strong data-ml="മാവേലിയോട്">Vs Maveli</strong
+              ><small data-ml="ഒറ്റയ്ക്ക് കളിക്കാം">Solo challenge</small></span
+            >
+          </button>
+          <button id="create">
+            <svg viewBox="0 0 32 32">
+              <circle cx="12" cy="11" r="5" />
+              <path d="M3 26v-2q0-6 9-6t9 6v2M25 9v10m-5-5h10" /></svg
+            ><span
+              ><strong data-ml="റൂം തുടങ്ങാം">Create room</strong
+              ><small data-ml="2 മുതൽ 6 പേർ വരെ">Host 2–6 players</small></span
+            >
+          </button>
+          <button id="join">
+            <svg viewBox="0 0 32 32"><path d="M15 5h11v22H15M3 16h16m-6-6 6 6-6 6" /></svg
+            ><span
+              ><strong data-ml="റൂമിൽ ചേരാം">Join room</strong
+              ><small data-ml="റൂം കോഡ് നൽകുക">Enter a room code</small></span
+            >
+          </button>
+        </div>
+      </section>
+      <footer><span data-ml="നിർമ്മിച്ചത്">Created by</span> <b>Me-FoxXY</b></footer>
+    </main>
+    <main id="arena" hidden>
+      <canvas id="tugCanvas" aria-hidden="true"></canvas>
+      <header>
+        <div id="board">
+          <div class="team"><span id="red"></span><b id="power0"></b><i></i><i></i></div>
+          <strong id="round"></strong>
+          <div class="team"><span id="teal"></span><b id="power1"></b><i></i><i></i></div>
+          <div id="balance"><em></em></div>
+        </div>
+        <button id="pause">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
+        </button>
+      </header>
+      <div id="call" role="status"></div>
+      <section id="controls">
+        <div class="lead"><strong id="who"></strong><span id="turn"></span><strong id="gain"></strong></div>
+        <div class="timer"><i></i></div>
+        <div class="cues">
+          <div id="sequence"></div>
+          <div id="rhythm"><i></i></div>
+        </div>
+        <div id="hint"></div>
+        <div id="keys"><button></button><button></button><button></button><button></button></div>
+      </section>
+    </main>
+    <dialog aria-labelledby="heading">
+      <small id="caption"></small>
+      <h2 id="heading"></h2>
+      <p id="message"></p>
+      <form id="entry" hidden novalidate>
+        <label
+          ><span data-ml="നിങ്ങളുടെ പേര്">Your name</span
+          ><input id="name" maxlength="20" autocomplete="nickname"
+        /></label>
+        <label id="room-label"
+          ><span data-ml="റൂം കോഡ്">Room code</span
+          ><input
+            id="code"
+            maxlength="5"
+            autocapitalize="characters"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="ABCDE"
+        /></label>
+      </form>
+      <div id="roster" hidden>
+        <button id="copy" data-ml="കോഡ് പകർത്തുക">Copy code</button>
+        <div id="teams"></div>
+        <button id="switch" data-ml="ടീം മാറാം">Switch teams</button>
+      </div>
+      <div id="notice" role="alert"></div>
+      <div id="buttons"></div>
+    </dialog>
+  </body>
+</html>

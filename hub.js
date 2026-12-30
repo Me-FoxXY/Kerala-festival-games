@@ -73,6 +73,8 @@ const games = [
   },
   {
     art: "vadam",
+    live: true,
+    page: "vadamvali.html",
     name: ["Vadamvali", "വടംവലി"],
     type: ["Tug of war", "ടീം മത്സരം"],
     mode: "both",
@@ -80,14 +82,6 @@ const games = [
     pitch: [
       "Rally your team and pull the red ribbon over your line before Maveli does.",
       "മാവേലിയെ നേരിടൂ. ചുവന്ന നാട നിങ്ങളുടെ വരയ്ക്കപ്പുറം വലിച്ചെത്തിക്കൂ.",
-    ],
-    how: [
-      "Tap in bursts or hold to pull steadily. Rest between pulls to recover your grip. Win two rounds against Maveli or a friend with a room code.",
-      "ഇടവിട്ട് തൊടുകയോ അമർത്തിപ്പിടിക്കുകയോ ചെയ്യുക. ഇടയ്ക്ക് വിശ്രമിച്ച് കരുത്ത് വീണ്ടെടുക്കുക. മാവേലിക്കോ കൂട്ടുകാരനോ എതിരെ രണ്ട് റൗണ്ട് ജയിക്കുക.",
-    ],
-    note: [
-      "Festival teams pull a marked rope in opposite directions. Here each player directs a whole side, and Maveli is our fictional rival.",
-      "ഓണത്തിന് ഇരു ടീമുകളും അടയാളമിട്ട വടം എതിർദിശകളിലേക്ക് വലിക്കും. ഇവിടെ ഓരോരുത്തരും ഒരു ടീമിനെ നയിക്കുന്നു.",
     ],
     source: onam + "vadamvali",
   },
@@ -421,6 +415,6 @@ $("#guide").onclick = $("#research").onclick = () =>
 $("#footer-about").onclick = $("#about").onclick = () =>
   show(
     t("About Kalikkalam", "കളിക്കളം"),
-    `<p>${t("From village sports to Onam boat races, Kalikkalam celebrates play across Kerala. Our festival guide also explores Vishu and Thrissur Pooram.", "നാട്ടുകളികൾ മുതൽ ഓണത്തിലെ വള്ളംകളി വരെ കേരളത്തിന്റെ കളികൾക്കൊരിടം. വിഷുവും തൃശ്ശൂർ പൂരവും ഉത്സവപരിചയത്തിൽ കാണാം.")}</p><p>${t("Play Vallam Kali and Uriyadi here or explore two upcoming games. Virtual Pookalam is live on its own site and uses its own room codes.", "വള്ളംകളിയും ഉറിയടിയും ഇവിടെ കളിക്കാം. മറ്റു രണ്ട് കളികളുടെ രൂപരേഖയും കാണാം. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
+    `<p>${t("From village sports to Onam boat races, Kalikkalam celebrates play across Kerala. Our festival guide also explores Vishu and Thrissur Pooram.", "നാട്ടുകളികൾ മുതൽ ഓണത്തിലെ വള്ളംകളി വരെ കേരളത്തിന്റെ കളികൾക്കൊരിടം. വിഷുവും തൃശ്ശൂർ പൂരവും ഉത്സവപരിചയത്തിൽ കാണാം.")}</p><p>${t("Play Vallam Kali, Uriyadi or Vadamvali here, or preview Kuttiyum Kolum. Virtual Pookalam is live on its own site and uses its own room codes.", "വള്ളംകളി, ഉറിയടി, വടംവലി എന്നിവ ഇവിടെ കളിക്കാം. കുറ്റിയും കോലും ഉടൻ വരും. വെർച്വൽ പൂക്കളത്തിന് സ്വന്തം വെബ്സൈറ്റും റൂം കോഡുകളുമുണ്ട്.")}</p>${source("Virtual Pookalam", liveURL)}`,
   );
 render();

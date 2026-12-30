@@ -4,6 +4,7 @@ import { extname } from "node:path";
 import { WebSocketServer } from "ws";
 import { Crews, code } from "./crews.mjs";
 import R from "./rowing.js";
+import Tug from "./tug.js";
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -18,7 +19,7 @@ const server = createServer(async (req, res) => {
   try {
     const path = req.url.split("?")[0].slice(1) || "index.html";
     if (
-      !/^(?:(?:index|uriyadi|vallam)\.html|(?:style|game|uriyadi|vallam)\.css|(?:intro|hub|uriyadi(?:-art)?|vallam(?:-art)?|challenges|rowing)\.js|assets\/[\w-]+\.(?:webp|svg|woff2|txt))$/.test(
+      !/^(?:(?:index|uriyadi|vallam|vadamvali)\.html|(?:style|game|uriyadi|vallam|vadamvali)\.css|(?:intro|hub|uriyadi(?:-art)?|vallam(?:-art)?|challenges|rowing|vadamvali|tug)\.js|assets\/[\w-]+\.(?:webp|svg|woff2|txt))$/.test(
         path,
       )
     )
@@ -93,16 +94,17 @@ sockets.on("connection", (ws) => {
         return;
       }
       if (!p) {
+        const rules = msg.game === "tug" ? Tug : R;
         if (msg.type === "create") {
           if (rooms.size >= 500) throw Error("busy");
           let key;
           do {
             key = code();
           } while (rooms.has(key));
-          room = { crew: new Crews(), key, race: null, touched: at };
+          room = { rules, crew: new Crews(), key, race: null, touched: at };
         } else if (msg.type === "join" || msg.type === "resume") {
           room = rooms.get(msg.key);
-          if (!room) throw Error("expired");
+          if (!room || room.rules !== rules) throw Error("expired");
           if (room.race && msg.type === "join") throw Error("started");
         } else throw Error("expired");
         p = msg.type === "resume" ? room.crew.reconnect(msg.token) : room.crew.add(msg.name);
@@ -119,12 +121,13 @@ sockets.on("connection", (ws) => {
           return;
         }
         if (msg.type === "switch" && !race) crew.switch(p);
-        else if (msg.type === "start" && crew.host === p && !race && crew.balanced) room.race = R.start(at);
+        else if (msg.type === "start" && crew.host === p && !race && crew.balanced)
+          room.race = room.rules.start(at);
         else if (msg.type === "lobby" && crew.host === p && race?.done) room.race = null;
         else if (msg.type === "stroke" && race && !race.done) {
           if (crew.active(p.team, race.turn) !== p) return;
           if (msg.step !== race.lanes[p.team].hits) return;
-          const result = R.stroke(race, p.team, msg.turn, at - (ws.delay || 0), msg.key);
+          const result = room.rules.stroke(race, p.team, msg.turn, at - (ws.delay || 0), msg.key);
           if (result) {
             room.touched = at;
             publish(room, { stroke: { team: p.team, ...result } });
@@ -150,7 +153,7 @@ setInterval(() => {
   const at = now();
   for (const r of rooms.values()) {
     for (const m of r.crew.members) if (!m.online && at - m.dropped > 25000) remove(r, m);
-    if (r.race && R.advance(r.race, at)) publish(r);
+    if (r.race && r.rules.advance(r.race, at)) publish(r);
     if (at - r.touched > 30 * 60 * 1000) {
       rooms.delete(r.key);
       for (const p of r.crew.members) p.ws?.close(4001);

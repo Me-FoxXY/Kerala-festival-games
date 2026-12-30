@@ -14,7 +14,7 @@ The working name, exact durations, difficulty settings, multiplayer limits and r
 | --- | --- | --- | --- |
 | Uriyadi | Solo, three strikes or unlimited practice | Learn the rope cue and beat a best score | Pass the phone with the same three swings |
 | Vallam Kali | Solo against a pace boat or live 1v1 to 3v3 | Improve timing and earn early finishes | Private rooms with rotating pairs |
-| Vadamvali | Best of three against Maveli or two teams of up to three by room code | Manage grip and anticipate a burst | Group tournament with a spectator view |
+| Vadamvali | Best of three against Maveli or two teams of up to three by room code | Finish a sequence quickly and time each pull | Group tournament with a spectator view |
 | Kuttiyum Kolum | Solo, best distance from three attempts | Find the sweet spot between launch angle and timing | Shared daily conditions, then optional fielders |
 | Virtual Pookalam | Live collaboration on its own site | Finish a larger board together | Continue to link independently |
 
@@ -39,10 +39,9 @@ The [Vallam Kali prototype](vallam.html) rotates through timed letter matches, q
 
 ### 3. Vadamvali · the ribbon turns
 
-- Reuse the two-crew room and paired turns from Vallam Kali. Use the shared prompts in `challenges.js` for grip challenges. For example, match a short set of directions to regain footing or press the displayed letter on the beat for a coordinated pull. Each active pair competes to move the ribbon. The first round teaches the red knot and two finish lines. Tap in short bursts or hold for a steady pull. Releasing restores grip. Cap the effective tap rate, tune hold to compete, and ignore keyboard auto-repeat.
-- Animate feet bracing, rope slack giving way to tension, dust at the heels and the ribbon flicking when momentum changes. Give the knot contrasting stripes and a position indicator for players who cannot distinguish the colours.
-- Pull past the opposing threshold on your side to score. At 20 seconds, the side with more ground wins. A tie gets a short extra pull, then a draw. First to two round wins takes the game.
-- Maveli is a friendly original character. Give him visible preparation, rest periods and the same grip rules. The AI never reads a future button press. For 1v1, send input to the room server and let it decide the ribbon position.
+- Two teams share the same sequence of directions, letters or timed pulls. A new pair competes every 3.9 seconds. Each side can complete three pulls and earn a bonus for finishing early.
+- Athletes brace their feet, lean back and kick up dust. A red ribbon on the rope and a marker on the scoreboard show the lead.
+- Each round lasts up to six turns. A lead of at least 18 points ends it early after the third turn or later. Otherwise the side with more points wins. Tied rounds award no win. First to two wins or the leader after three rounds takes the match.
 
 ### 4. Kuttiyum Kolum · contact in mid-air
 
@@ -77,8 +76,8 @@ The interaction should reveal as much craft as zooming in on Pookalam petals. Sh
 
 1. **Concept review, current stage.** Show the bilingual concept to Kerala players of different ages. Ask them to find a game, explain it in one sentence and find the one they can play today. Record confusing titles or controls.
 2. **Uriyadi playable prototype.** The first local build includes the courtyard, swing timing, feedback, practice and results. Proceed when at least four of five first-time testers can take a deliberate first swing without instruction and can explain a miss. Validate on a budget Android device and an iPhone.
-3. **Onam solo release.** Validate Vallam Kali and build Kuttiyum Kolum, then Maveli AI using the same input, pause, result and accessibility components. Link Pookalam from day one. Test low-power mode, resize, interruption and restart.
-4. **Private matches.** Ship Vadamvali 1v1 first. Test two independent devices, duplicated input, late joins, temporary disconnect, host exit and an agreed result. Add boat races only after measuring fairness under latency.
+3. **Onam solo release.** Validate Vallam Kali and Vadamvali against their computer opponents and build Kuttiyum Kolum using the same input, pause, result and accessibility components. Link Pookalam from day one. Test low-power mode, resize, interruption and restart.
+4. **Private matches.** Check Vallam Kali and Vadamvali from 1v1 through 3v3 on independent devices. Test duplicated input, late joins, temporary disconnects, host exit, result agreement and fairness under latency.
 5. **Next festival.** Prototype Onasadya together or the Vishu observation activity according to the season. Reuse the hub and the room system where appropriate.
 
 ### Repository and runtime

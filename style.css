@@ -255,6 +255,10 @@ body:has(.hero:not([hidden]), dialog[open]) {
   align-items: center;
   padding: 0 var(--inset) 44px;
 }
+.slide.vadam {
+  --shade: 6 45 44;
+  --focus: 78%;
+}
 .slide.pot {
   --shade: 49 15 36;
   --focus: 79%;
@@ -1173,5 +1177,16 @@ dialog {
   }
   * {
     transition: none !important;
+  }
+}
+
+@media (max-width: 425px) {
+  #tracks button {
+    width: 26px;
+  }
+}
+@media (max-width: 365px) {
+  #tracks button {
+    width: 21px;
   }
 }

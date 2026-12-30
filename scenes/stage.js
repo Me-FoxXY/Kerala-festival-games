@@ -1,5 +1,6 @@
 import * as T from "three";
 import { opening } from "./main.js";
+import { tug } from "./tug.js";
 import { court } from "./court.js";
 import { regatta } from "./regatta.js";
 
@@ -9,7 +10,8 @@ else window.gameStage = gameStage;
 
 function gameStage(original, image, reduced) {
   const onLake = original.closest("#lake") !== null;
-  const fallback = onLake ? window.backwaters : window.createCourt;
+  const tugging = original.id === "tugCanvas";
+  const fallback = onLake ? window.backwaters : tugging ? window.tugFallback : window.createCourt;
   const canvas = original.cloneNode(false);
   let renderer, sceneArt, backup, lastArgs, gl, fence;
   const draw = onLake ? "frame" : "render";
@@ -44,7 +46,7 @@ function gameStage(original, image, reduced) {
     const rim = new T.DirectionalLight(0xffd593, 2.9);
     rim.position.set(-3, 3, -4);
     scene.add(light, rim, new T.HemisphereLight(0xfff9eb, 0xe4b5a3, 1.38));
-    sceneArt = (onLake ? regatta : court)({ scene, camera, renderer, reduced, image });
+    sceneArt = (onLake ? regatta : tugging ? tug : court)({ scene, camera, renderer, reduced, image });
     canvas.dataset.renderer = "three";
     original.replaceWith(canvas);
     canvas.addEventListener("webglcontextlost", () => useCanvas(), { once: true });
@@ -53,6 +55,8 @@ function gameStage(original, image, reduced) {
     renderer?.dispose();
     return fallback(original, image, reduced);
   }
+  const gpu = tugging && gl.getExtension("WEBGL_debug_renderer_info");
+  const software = gpu && /swiftshader|llvmpipe/i.test(gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL));
   let quality = 1,
     last = 0,
     slow = 0;
@@ -60,7 +64,13 @@ function gameStage(original, image, reduced) {
     if (backup) return backup.resize();
     const w = Math.max(1, canvas.clientWidth),
       h = Math.max(1, canvas.clientHeight);
-    const budget = onLake ? (Math.min(w, h) < 680 ? 920000 : 1540000) : 1830000;
+    const budget = software
+      ? 560000
+      : onLake || tugging
+        ? Math.min(w, h) < 680
+          ? 920000
+          : 1540000
+        : 1830000;
     const d = Math.min(devicePixelRatio, 2, Math.sqrt(budget / (w * h))) * quality;
     renderer.setSize(Math.round(w * d), Math.round(h * d), false);
     lastDraw = -Infinity;
@@ -89,7 +99,7 @@ function gameStage(original, image, reduced) {
       gl.deleteSync(fence);
       fence = null;
     }
-    if (!changed && now - lastDraw < (playing ? 15 : 31)) return;
+    if (!changed && now - lastDraw < (software ? 44 : playing ? 15 : 31)) return;
     lastDraw = now;
     if (delta > 35 && delta < 900) slow++;
     else slow = Math.max(0, slow - 1);
@@ -100,7 +110,7 @@ function gameStage(original, image, reduced) {
     }
     try {
       sceneArt[draw](...args);
-      if (onLake && !reduced.matches) fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      if ((onLake || tugging) && !reduced.matches) fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     } catch (error) {
       useCanvas(error);
     }
