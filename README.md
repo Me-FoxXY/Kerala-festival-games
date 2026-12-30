@@ -8,10 +8,12 @@ Open `index.html` directly in a browser. The hub and solo games need no installa
 
 ## Try the concept
 
+[Desktop](previews/desktop.jpg) · [Mobile](previews/mobile.jpg) · [Malayalam](previews/malayalam-mobile.jpg)
+
 The opening moves from Vishu and Thrissur Pooram to village games and an Onam boat race. Use **Skip intro** or Escape to go straight to play. Choose **Replay intro** in the footer to see it again. Reduced motion skips the automatic opening and shows the scenes without animation on replay. Use [the opening link](index.html#intro) for a fresh preview or [the games link](index.html#games) to skip it.
 
-1. Use the arrows or swipe across the artwork to change the featured game. The other four appear below it.
-2. Filter the remaining games by **Solo** or **With friends**. Play **[Vallam Kali](vallam.html)** or **[Uriyadi](uriyadi.html)**, or preview the two upcoming games.
+1. The intro slides up to reveal a gallery of three playable games. It advances every seven seconds. Pause it, swipe or drag across a painting, use the arrow buttons or choose a progress bar to jump to a game. With reduced motion on, the gallery starts paused.
+2. Scroll down to browse all five games in a fixed order. Filter them by **Solo** or **With friends**. Play **[Vallam Kali](vallam.html)** or **[Uriyadi](uriyadi.html)**, or preview the two upcoming games.
 3. Choose **Virtual Pookalam** to open [the existing game](https://virtual-pookalam-gray.vercel.app/) in its own tab. Its data and room codes stay there.
 4. Explore **Vishu Morning** and **Kudamattom Colours** as game concepts below the collection. Open **Festival guide** for more ideas. The concept remembers the language on this device and whether the intro has played in the current tab.
 
@@ -57,7 +59,7 @@ Tap the play area, click or press **Space** when the pot crosses the gold ring. 
 
 [Festival opening](previews/festival-intro.jpg) · [Mobile opening](previews/festival-mobile.jpg) · [Game selector](previews/desktop.jpg)
 
-The hub and both playable games share a local Three.js bundle. Each page creates one WebGL 2 canvas and builds its own scene. Objects are built on first use. The renderer caps pixel density, lowers resolution when frames run slowly and pauses when the hero leaves the screen. The two festival cards use stills to avoid creating extra renderers. Browsers without WebGL 2 use the same set of stills throughout the opening.
+The hub and both playable games share a local Three.js bundle. Each page creates one WebGL 2 canvas and builds its own scene. Objects are built on first use. The renderer caps pixel density, lowers resolution when frames run slowly and pauses when the hero leaves the screen. The web page only starts its 3D renderer when the intro plays. The game gallery and the two festival cards use stills. Browsers without WebGL 2 use the same set of stills throughout the opening.
 
 In Uriyadi the pendulum and target use the same coordinates at every resolution. The 3D staff reaches the clay after 104 ms. In Vallam Kali the shader samples one render of the crews to draw their rippled reflections. The race dial and referee run independently of the water and crew visuals. Under load the renderer lowers pixel density, reduces antialiasing and skips redundant frames. A lost or unavailable WebGL context switches gameplay to Canvas 2D for the rest of the page visit. When opened from disk, the lake uses the HTML landscape behind the water because local image uploads to WebGL may be blocked.
 
@@ -69,11 +71,11 @@ Use Node.js 20 or later. Run `npm ci` once, then run `npm run build` after editi
 - `scenes/stage.js` selects the renderer, controls resolution and handles context loss. `scenes/game-tools.js` contains shared geometry and texture helpers.
 - `scenes/main.js` manages the camera, lighting and animation. `scenes/model.js` provides geometry and instancing, `scenes/festival.js` and `scenes/sports.js` build the models, and `scenes/petals.js` draws a procedural texture for the Pookalam tray. Three.js is bundled locally under the [MIT licence](assets/three-LICENSE.txt).
 - `assets/scene-*.webp` are transparent stills rendered from these models at the reduced-motion pose.
-- `assets/hero.webp` and `assets/atlas.webp` are original AI-generated concept illustrations. They appear in the game catalogue and previews.
+- `assets/hero.webp`, `assets/feature-pot.webp`, `assets/feature-flower.webp` and `assets/atlas.webp` are original AI-generated illustrations. They appear in the game catalogue and previews.
 - `uriyadi.html` and `uriyadi.css` provide the bilingual game screen. `uriyadi.js` handles the pendulum, input timing, scoring and synthesized sound effects. `scenes/court.js` models the rope, thrown clay, garland, staff, fragments and petals. `uriyadi-art.js` supplies the Canvas fallback.
 - `assets/uriyadi-dusk.webp` and `assets/uriyadi.webp` are original AI-generated illustrations loaded only on the game page.
 - `vallam.html`, `vallam.css` and `vallam.js` provide the racing screen and room controls. `scenes/regatta.js` animates the boats, crews and spray. `scenes/lake.js` shades water and reflections over the original AI-generated `assets/backwaters.webp` landscape. `vallam-art.js` supplies the Canvas fallback.
 - `challenges.js` generates reusable letter, direction and rhythm prompts. Both crews receive the same prompts in order and each crew progresses independently. The server checks the active seat, turn, stroke index, input and timing.
 - `rowing.js` shares timing and scoring between the game and `server.mjs`. The reusable `crews.mjs` holds team membership, turn rotation and reconnection.
-- The flower mark is an original SVG. The opening uses DM Sans and Noto Sans Malayalam. Font licences are in `assets`. Uriyadi uses Berkshire Swash and Baloo Chettan 2 for the English and Malayalam titles, with its own layout in `uriyadi.css`. Vallam Kali uses its own layout in `vallam.css`, with Fraunces, DM Sans, Noto Sans Malayalam and the original AI-generated boat race illustration in `assets/vallam-race.webp`.
+- The flower mark is an original SVG. The hub uses Fraunces, DM Sans and Noto Sans Malayalam. Font licences are in `assets`. Uriyadi uses Berkshire Swash and Baloo Chettan 2 for the English and Malayalam titles, with its own layout in `uriyadi.css`. Vallam Kali uses its own layout in `vallam.css`, with Fraunces, DM Sans, Noto Sans Malayalam and the original AI-generated boat race illustration in `assets/vallam-race.webp`.
 - Research links accompany each idea. No source photographs, recordings or song transcriptions are included.

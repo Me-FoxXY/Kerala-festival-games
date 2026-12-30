@@ -92,7 +92,7 @@ export function opening() {
     }
     function loop(now) {
       frame = 0;
-      if (!visible || document.hidden || gl.isContextLost() || !model) return;
+      if (hero.hidden || !visible || document.hidden || gl.isContextLost() || !model) return;
       const delta = now - stamp;
       if (delta >= 1000 / 60 - 0.5) {
         if (delta > 48 && delta < 400) slow++;
@@ -109,7 +109,7 @@ export function opening() {
       if (!reduce.matches) frame = requestAnimationFrame(loop);
     }
     function resume() {
-      if (!model || !visible || document.hidden || gl.isContextLost()) return;
+      if (hero.hidden || !model || !visible || document.hidden || gl.isContextLost()) return;
       cancelAnimationFrame(frame);
       stamp = performance.now();
       draw();
@@ -169,11 +169,6 @@ export function opening() {
     image.src = still(key);
   }
   let render;
-  try {
-    render = theatre();
-  } catch (error) {
-    console.warn("3D renderer unavailable", error);
-  }
   function display(key, instant = false) {
     hero.dataset.art = stage.dataset.art = key;
     if (render) render(key, instant);
@@ -188,20 +183,44 @@ export function opening() {
   ];
   let timer,
     chapter = -1,
-    startGame;
+    closing;
+  const page = document.querySelectorAll("header, main, footer");
   function stop(instant = false) {
+    if (chapter === -1) return;
     clearTimeout(timer);
     chapter = -1;
-    hero.classList.remove("arriving");
-    skip.hidden = true;
-    display(games[featured].art, instant);
+    const finish = () => {
+      hero.hidden = true;
+      skip.hidden = true;
+      page.forEach((el) => (el.inert = false));
+      if (document.activeElement === document.body)
+        document.querySelector("#showcase").focus({ preventScroll: true });
+    };
+    if (instant || reduce.matches) finish();
+    else {
+      closing = hero.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], {
+        duration: 620,
+        easing: "cubic-bezier(.7,0,.2,1)",
+      });
+      closing.onfinish = finish;
+    }
   }
   function openStory() {
-    startGame = games[featured].art;
     clearTimeout(timer);
-    chapter = 0;
-    hero.classList.add("arriving");
+    closing?.cancel();
+    page.forEach((el) => (el.inert = true));
+    hero.hidden = false;
+    if (render === undefined) {
+      try {
+        render = theatre();
+      } catch (error) {
+        console.warn("3D renderer unavailable", error);
+        render = null;
+      }
+    }
     skip.hidden = false;
+    skip.focus({ preventScroll: true });
+    chapter = 0;
     function turn() {
       const [key, en, ml, duration] = chapters[chapter];
       document.querySelector("#chapter").textContent = t(en, ml);
@@ -214,48 +233,37 @@ export function opening() {
     }
     turn();
   }
-  window.addEventListener("spotlight", () => {
-    if (chapter !== -1) {
-      document.querySelector("#chapter").textContent = chapters[chapter][lang + 1];
-      if (games[featured].art !== startGame) stop();
-    } else display(games[featured].art);
+  replay.hidden = false;
+  replay.onclick = () => {
+    scrollTo({ top: 0, behavior: "instant" });
+    openStory();
+  };
+  skip.onclick = () => stop();
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") stop(true);
   });
-
-  let touch;
+  let touchY;
   hero.addEventListener(
     "touchstart",
     (e) => {
-      touch = e.touches.length === 1 && !e.target.closest("button,a") ? e.touches[0] : null;
+      touchY = e.touches[0].clientY;
     },
     { passive: true },
   );
   hero.addEventListener(
     "touchend",
     (e) => {
-      if (!touch) return;
-      const dx = e.changedTouches[0].clientX - touch.clientX;
-      const dy = e.changedTouches[0].clientY - touch.clientY;
-      touch = null;
-      if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.6) rotate(dx < 0 ? 1 : -1);
+      if (touchY - e.changedTouches[0].clientY > 54) stop();
     },
     { passive: true },
   );
-  hero.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      rotate(e.key === "ArrowLeft" ? -1 : 1);
-    }
-  });
-
-  replay.hidden = false;
-  replay.onclick = () => {
-    scrollTo(0, 0);
-    openStory();
-  };
-  skip.onclick = () => stop(true);
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !skip.hidden) stop(true);
-  });
+  hero.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.deltaY > 10 && !e.ctrlKey) stop();
+    },
+    { passive: true },
+  );
   reduce.addEventListener("change", () => stop(true));
   let first = true;
   try {
@@ -264,5 +272,5 @@ export function opening() {
   } catch {}
   if (((first && !location.hash) || location.hash === "#intro") && !reduce.matches) {
     openStory();
-  } else stop(true);
+  }
 }

@@ -1,5 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 const icons = {
+  pause: "M9 5v14M15 5v14",
+  play: "M7 4l12 8-12 8Z",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   back: "M20 12H4m7-7-7 7 7 7",
   out: "M5 19 19 5M6 5h13v13",
@@ -28,7 +30,7 @@ const games = [
     name: ["Vallam Kali", "വള്ളംകളി"],
     type: ["Snake boat race", "തുഴച്ചിൽ മത്സരം"],
     mode: "both",
-    duration: ["1v1 – 3v3", "1v1 – 3v3"],
+    duration: ["Solo or teams", "ഒറ്റയ്ക്കോ ടീമിലോ"],
     pitch: [
       "Find the rhythm of the oars and race your crew across the backwaters.",
       "താളത്തിൽ തുഴയൂ. കായൽപ്പരപ്പിൽ നിങ്ങളുടെ ചുണ്ടൻ വള്ളത്തെ മുന്നിലെത്തിക്കൂ.",
@@ -42,7 +44,7 @@ const games = [
     name: ["Uriyadi", "ഉറിയടി"],
     type: ["Pot smashing", "കലം പൊട്ടിക്കൽ"],
     mode: "solo",
-    duration: ["3 tries", "3 അവസരം"],
+    duration: ["Solo · 3 tries", "ഒറ്റയ്ക്ക് · 3 അവസരം"],
     pitch: [
       "Watch the pot swing. Can you strike before the rope lifts it out of reach?",
       "കലം ഉയരുന്നതിനുമുമ്പ് കൃത്യസമയത്ത് അടിക്കാമോ?",
@@ -56,6 +58,18 @@ const games = [
       "ഉറിയടിയിൽ കലം കയറിൽ ഉയർത്തുകയും താഴ്ത്തുകയും ചെയ്യും. കളിയിൽ കലം ഉയരുന്നതിനു മുമ്പ് കയർ ചെറുതായി അനങ്ങും.",
     ],
     source: onam + "uriyadi",
+  },
+  {
+    art: "flower",
+    name: ["Virtual Pookalam", "വെർച്വൽ പൂക്കളം"],
+    type: ["Flower art", "പൂക്കളമൊരുക്കൽ"],
+    mode: "friends",
+    duration: ["Co-op", "ഒരുമിച്ച്"],
+    live: true,
+    pitch: [
+      "Gather your friends around a carpet of petals. Pick a design and fill it together.",
+      "കൂട്ടുകാർക്കൊപ്പം പൂക്കളം ഒരുക്കൂ. ഇഷ്ടമുള്ള രൂപവും പൂക്കളും തിരഞ്ഞെടുക്കൂ.",
+    ],
   },
   {
     art: "vadam",
@@ -96,18 +110,6 @@ const games = [
       "ഒരു ചെറിയ കുറ്റിയും നീളമുള്ള കോലും ഉപയോഗിക്കുന്ന നാട്ടിൻപുറത്തെ കളിയാണിത്. പ്രാദേശിക രീതികളിൽ പല ഘട്ടങ്ങളുണ്ട്. ഇവിടെ അടിയുടെ ദൂരത്തിനാണ് പ്രാധാന്യം.",
     ],
     source: onam + "kuttiyum-kolum",
-  },
-  {
-    art: "flower",
-    name: ["Virtual Pookalam", "വെർച്വൽ പൂക്കളം"],
-    type: ["Flower art", "പൂക്കളമൊരുക്കൽ"],
-    mode: "friends",
-    duration: ["Untimed", "സമയപരിധിയില്ല"],
-    live: true,
-    pitch: [
-      "Gather your friends around a carpet of petals. Pick a design and fill it together.",
-      "കൂട്ടുകാർക്കൊപ്പം പൂക്കളം ഒരുക്കൂ. ഇഷ്ടമുള്ള രൂപവും പൂക്കളും തിരഞ്ഞെടുക്കൂ.",
-    ],
   },
 ];
 const guide = [
@@ -162,7 +164,6 @@ const guide = [
   ],
 ];
 let lang = 0,
-  featured = 0,
   filter = 0;
 try {
   lang = localStorage.getItem("kalikkalam.language") === "ml" ? 1 : 0;
@@ -198,8 +199,7 @@ function renderCards() {
     .join("");
   $("#cards").innerHTML = games
     .map((g, i) => {
-      if (i === featured || (filter === 1 && g.mode === "friends") || (filter === 2 && g.mode === "solo"))
-        return "";
+      if ((filter === 1 && g.mode === "friends") || (filter === 2 && g.mode === "solo")) return "";
       const label = g.live ? t("Play now", "കളിക്കൂ") : t("Preview", "രൂപരേഖ");
       const mode =
         g.mode === "solo"
@@ -210,13 +210,13 @@ function renderCards() {
       const tag = g.live ? "a " + destination(g) : "button";
       return `<${tag} class="card" data-index="${i}" aria-label="${label} · ${g.name[lang]}${g.live && !g.page ? t(" (opens new tab)", " (പുതിയ ടാബിൽ)") : ""}">
  <div class="art ${g.art}"><span class="tag ${g.live ? "live" : ""}">${label}</span></div>
- <div class="card-bottom"><div><h3>${g.name[lang]}</h3><div class="meta">${icon(g.mode === "solo" ? "solo" : "group", 16)}${mode} <span>·</span> ${g.type[lang]}</div></div>
+ <div class="card-bottom"><div><h3>${g.name[lang]}</h3><div class="meta">${icon(g.mode === "solo" ? "solo" : "group", 16)}${mode}</div></div>
  <span class="round">${icon(g.live && !g.page ? "out" : "arrow")}</span></div></${g.live ? "a" : "button"}>`;
     })
     .join("");
 }
 function render() {
-  const g = games[featured];
+  renderShowcase();
   $("#replay").innerHTML =
     '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>' +
     t("Replay intro", "ആമുഖം വീണ്ടും കാണാം");
@@ -244,28 +244,13 @@ function render() {
       show(title, "<p>" + item[1][lang] + "</p>" + item[2].map((pair) => source(...pair)).join(""));
   }
   $("#footer-about").textContent = t("About", "പരിചയം");
-  $("#home").textContent = t("All games", "എല്ലാ കളികളും");
+  $("#home").textContent = t("Games", "കളികൾ");
   $("#guide").textContent = t("Festival guide", "ഉത്സവങ്ങൾ");
   $("#about").textContent = t("About", "പരിചയം");
   $("#language").innerHTML = icon("globe", 17) + t("മലയാളം", "English");
   $("#language").lang = t("ml", "en");
-  $("#collection").textContent = t("More games", "മറ്റു കളികൾ");
-  $("#season").textContent = g.type[lang];
-  $("#featured").textContent = g.name[lang];
-  $("#pitch").textContent = g.pitch[lang];
-  $("#feature").outerHTML = g.live
-    ? `<a id="feature" class="launch" ${destination(g)}></a>`
-    : '<button class="launch" id="feature"></button>';
-  if (!g.live) $("#feature").onclick = () => preview(g);
-  $("#feature").innerHTML =
-    (g.live ? t("Play now", "കളിക്കൂ") : t("Preview game", "കൂടുതൽ കാണാം")) +
-    icon(g.live && !g.page ? "out" : "arrow");
-  $("#duration").innerHTML = g.duration[lang];
-  $("#counter").textContent = "0" + (featured + 1) + " / 05";
-  $("#prev").innerHTML = icon("back");
-  $("#next").innerHTML = icon("arrow");
-  $("#prev").ariaLabel = t("Previous game", "മുൻ കളി");
-  $("#next").ariaLabel = t("Next game", "അടുത്ത കളി");
+  $("#collection").textContent = t("All games", "എല്ലാ കളികളും");
+  $(".welcome h2").textContent = t("Kalikkalam", "കളിക്കളം");
   $("#close").innerHTML = icon("close");
   $("#close").ariaLabel = t("Close", "അടയ്ക്കുക");
   $("#research").innerHTML = t("Explore festival traditions", "ഉത്സവങ്ങളെ അറിയാം") + icon("arrow", 16);
@@ -274,7 +259,6 @@ function render() {
     "കേരളത്തിലെ ഉത്സവക്കളികൾ · Me-FoxXY",
   );
   renderCards();
-  window.dispatchEvent(new Event("spotlight"));
 }
 $("#cards").onclick = (e) => {
   const b = e.target.closest("button");
@@ -288,12 +272,130 @@ $("#filters").onclick = (e) => {
   $("#filters").children[filter].focus({ preventScroll: true });
 };
 
+// The carousel only promotes playable games. It never reorders the library.
+const liveGames = games.filter((g) => g.live);
+const showcase = $("#showcase");
+const slides = $("#slides");
+const tracks = $("#tracks");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let paused = reducedMotion.matches;
+let featureIndex = 0;
+function playback() {
+  showcase.classList.toggle("paused", paused);
+  $("#autoplay").ariaLabel = paused
+    ? t("Play slideshow", "സ്ലൈഡുകൾ തുടരുക")
+    : t("Pause slideshow", "സ്ലൈഡുകൾ നിർത്തുക");
+  slides.setAttribute("aria-live", paused ? "polite" : "off");
+  $("#autoplay").innerHTML = icon(paused ? "play" : "pause", 17);
+}
+function renderShowcase() {
+  showcase.ariaLabel = t("Featured games", "തിരഞ്ഞെടുത്ത കളികൾ");
+  showcase.setAttribute("aria-roledescription", t("carousel", "സ്ലൈഡുകൾ"));
+  slides.innerHTML = liveGames
+    .map((g, i) => {
+      const image = g.art === "boat" ? "hero" : "feature-" + g.art;
+      return `<div class="slide ${g.art}" inert>
+      <img src="assets/${image}.webp" draggable="false" alt="" fetchpriority="${i === featureIndex ? "high" : "low"}">
+      <div class="copy">
+        <div class="eyebrow">${g.type[lang]}</div>
+        <h1>${g.name[lang]}</h1>
+        <p>${g.pitch[lang]}</p>
+        <div class="actions">
+          <a class="launch" ${destination(g)} aria-label="${t("Play", "കളിക്കൂ")} ${g.name[lang]}${g.page ? "" : t(" (opens new tab)", " (പുതിയ ടാബിൽ)")}">${t("Play now", "കളിക്കൂ")}${icon(g.page ? "arrow" : "out")}</a>
+          <span>${icon(g.mode === "solo" ? "solo" : "group", 17)}${g.duration[lang]}</span>
+        </div>
+      </div>
+    </div>`;
+    })
+    .join("");
+  tracks.innerHTML = liveGames
+    .map((g, i) => `<button aria-label="${g.name[lang]}" data-slide="${i}"><span></span></button>`)
+    .join("");
+  $("#prev").innerHTML = icon("back");
+  $("#next").innerHTML = icon("arrow");
+  $("#prev").ariaLabel = t("Previous game", "മുൻ കളി");
+  $("#next").ariaLabel = t("Next game", "അടുത്ത കളി");
+  selectSlide(featureIndex, 0);
+  playback();
+}
+function selectSlide(index, direction) {
+  const from = slides.children[featureIndex];
+  featureIndex = (index + liveGames.length) % liveGames.length;
+  const to = slides.children[featureIndex];
+  const moveFocus = from.contains(document.activeElement);
+  for (const [i, item] of Array.from(slides.children).entries()) {
+    item.getAnimations().forEach((a) => a.cancel());
+    item.inert = item !== to;
+    tracks.children[i].setAttribute("aria-current", String(item === to));
+  }
+  if (moveFocus) to.querySelector("a").focus({ preventScroll: true });
+  if (from === to || reducedMotion.matches) return;
+  const options = { duration: 640, easing: "cubic-bezier(.65,0,.2,1)" };
+  const shift = (x) => ({ transform: "translateX(" + x + "%)", visibility: "visible" });
+  from.animate([shift(0), shift(-100 * direction)], options);
+  to.animate([shift(100 * direction), shift(0)], options);
+}
 function rotate(step) {
-  featured = (featured + step + games.length) % games.length;
-  render();
+  selectSlide(featureIndex + step, step);
 }
 $("#prev").onclick = () => rotate(-1);
 $("#next").onclick = () => rotate(1);
+$("#autoplay").onclick = () => {
+  paused = !paused;
+  playback();
+};
+tracks.onclick = (e) => {
+  const button = e.target.closest("button");
+  if (button) {
+    const index = Number(button.dataset.slide);
+    selectSlide(index, Math.sign(index - featureIndex));
+  }
+};
+tracks.addEventListener("animationend", (e) => {
+  if (e.animationName === "progress" && e.target.closest("button")?.getAttribute("aria-current") === "true")
+    rotate(1);
+});
+reducedMotion.addEventListener("change", () => {
+  paused = reducedMotion.matches;
+  playback();
+});
+document.addEventListener("visibilitychange", () => showcase.classList.toggle("away", document.hidden));
+if ("IntersectionObserver" in window)
+  new IntersectionObserver(([entry]) => {
+    showcase.classList.toggle("outside", !entry.isIntersecting);
+  }).observe(showcase);
+
+showcase.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  e.preventDefault();
+  rotate(e.key === "ArrowLeft" ? -1 : 1);
+});
+let swipe;
+slides.addEventListener("pointerdown", (e) => {
+  if (!e.isPrimary || e.button !== 0 || e.target.closest("a")) return;
+  swipe = { x: e.clientX, y: e.clientY };
+  slides.setPointerCapture(e.pointerId);
+});
+slides.addEventListener("pointerup", (e) => {
+  if (!swipe || !e.isPrimary) return;
+  const dx = e.clientX - swipe.x,
+    dy = e.clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) rotate(dx < 0 ? 1 : -1);
+});
+slides.addEventListener("lostpointercapture", () => {
+  swipe = null;
+});
+let lastScroll = -Infinity;
+slides.addEventListener(
+  "wheel",
+  (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) < 8 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5) return;
+    if (performance.now() - lastScroll > 400) rotate(e.deltaX > 0 ? 1 : -1);
+    lastScroll = performance.now();
+  },
+  { passive: true },
+);
 $("#close").onclick = () => dialog.close();
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close();

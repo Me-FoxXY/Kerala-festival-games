@@ -5,34 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kalikkalam · Kerala festival games</title>
     <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/hero.webp" as="image" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="hub.js"></script>
     <script defer src="intro.js"></script>
   </head>
-  <body>
+  <body id="games">
+    <section class="hero" aria-labelledby="chapter" hidden>
+      <div id="scene" aria-hidden="true"></div>
+      <div class="welcome">
+        <div id="chapter" class="eyebrow"></div>
+        <h2>Kalikkalam</h2>
+        <p id="subtitle"></p>
+        <button id="skip" hidden></button>
+      </div>
+    </section>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="#games" aria-label="Kalikkalam"><span lang="ml">കളിക്കളം</span></a>
+        <a class="brand" href="#games" aria-label="Kalikkalam"
+          ><img src="assets/mark.svg" width="39" height="39" alt="" /><span lang="ml">കളിക്കളം</span></a
+        >
         <nav><a href="#library" id="home"></a><button id="guide"></button><button id="about"></button></nav>
         <button id="language"></button>
       </div>
     </header>
-    <main id="games">
-      <section class="hero" aria-labelledby="featured">
-        <div id="scene" aria-hidden="true"></div>
-        <div class="welcome">
-          <div id="chapter" class="eyebrow"></div>
-          <h2>Kalikkalam</h2>
-          <p id="subtitle"></p>
-          <button id="skip" hidden></button>
+    <main>
+      <section class="wrap" id="showcase" tabindex="-1">
+        <div id="slides"></div>
+        <div id="pager">
+          <button id="autoplay"></button>
+          <div id="tracks"></div>
+          <button id="prev"></button><button id="next"></button>
         </div>
-        <div class="hero-copy">
-          <div class="eyebrow"><span id="counter" aria-live="polite"></span> <span id="season"></span></div>
-          <h1 id="featured">Vallam Kali</h1>
-          <p id="pitch"></p>
-          <div class="actions"><button class="launch" id="feature"></button><span id="duration"></span></div>
-        </div>
-        <div id="pager"><button id="prev"></button><button id="next"></button></div>
       </section>
       <section class="wrap library" id="library" aria-labelledby="collection">
         <div class="heading">
